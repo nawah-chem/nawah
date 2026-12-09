@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نواة – لوحة المعلمة</title>
+<meta name="claude:search" content="منصة تدريب تفاعلية لوحدة الإلكترونات في الذرات في كيمياء الثاني الثانوي استعدادًا لاختبار التحصيلي. تجيب الطالبة عن سؤال واحد في كل مرة، وتظهر لها محاولة ثانية ثم تلميح عند الخطأ وتغذية راجعة عند الصواب. بتصميم منصة نواة: رأس كحلي متوهج بشعار الذرة ومحتوى بلون كريمي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cairo:wght@700;800;900&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: مشجّع ودافئ، صوت معلمة تؤمن بطالباتها
+   IDEA: بطاقة تدريب في دفتر كيمياء مضيء
+   PICTURE: شعار نواة المتوهج وبطاقة السؤال نفسها
+   COLOUR+TYPE: كحلي متوهج للرأس، كريمي للمحتوى، برتقالي للأفعال؛ Cairo للعناوين وTajawal للنص وAref Ruqaa لاسم نواة
+   LAYOUT: عمود واحد بعرض الجوال، رأس ثم بطاقة ثم زر */
+:root{color-scheme:light dark;--bg:light-dark(#FFF8E8,#0E1C2C);--card:light-dark(#FFFFFF,#16293F);--line:light-dark(#F3E6C8,#24405F);--ink:light-dark(#17324D,#F3EBDA);--soft:light-dark(#5B6B7C,#A9B8C8);--teal:light-dark(#0E7C75,#3DD9C8);--ok:light-dark(#E3F6EE,#123D33);--okb:#18A77B;--bad:light-dark(#FDE8E6,#47201F);--badb:#E0564A;--hint:light-dark(#FFF2CC,#3A3116);--hintb:#E8A317;--cta:#FF7A35}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'Tajawal',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.btn{font-family:'Cairo','Tajawal',sans-serif}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #3DF2E0;outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:radial-gradient(circle at 75% 20%,#2A4F78 0%,#17324D 45%,#0B1A2B 100%);color:#FFF8E8;border-radius:0 0 30px 30px;padding:18px 18px 22px}
+.top .in{max-width:1100px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:58px;height:52px;flex:none}
+.name{font-family:'Aref Ruqaa',serif;font-size:32px;line-height:1;text-shadow:0 0 14px rgba(255,179,71,.7)}
+.sub{font-size:13px;color:#FFE7A3}
+.lesson{margin:14px 0 0;font-size:26px;font-weight:900;line-height:1.25;text-shadow:0 0 14px rgba(255,179,71,.55)}
+.meta{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.chip{background:rgba(61,242,224,.14);border:1px solid rgba(61,242,224,.45);color:#C6FAF4;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
+.chip.o{background:rgba(255,201,60,.16);border-color:rgba(255,201,60,.5);color:#FFE7A3}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.14);margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3DF2E0,#FFC93C);border-radius:99px;transition:width .4s}
+</style>
+<header class="top"><div class="in">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 380 340" role="img" aria-label="شعار نواة">
+<defs>
+<linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="0.55" stop-color="#FF7A35"/><stop offset="1" stop-color="#F45B9B"/></linearGradient>
+<radialGradient id="cs" cx="0.4" cy="0.4" r="0.7"><stop offset="0" stop-color="#FFF6D6"/><stop offset="0.35" stop-color="#FFC93C"/><stop offset="1" stop-color="#FF7A35"/></radialGradient>
+<radialGradient id="hs" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFB347" stop-opacity="0.75"/><stop offset="1" stop-color="#FF7A35" stop-opacity="0"/></radialGradient>
+<filter id="fs" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g transform="translate(40 120) scale(2)" filter="url(#fs)"><path d="M16 50 C10 128, 140 128, 134 50 L124 54 C126 106, 24 106, 26 54 Z" fill="url(#gs)"/></g>
+<circle cx="190" cy="104" r="92" fill="url(#hs)"/>
+<g filter="url(#fs)" fill="none" stroke-width="6"><ellipse cx="190" cy="104" rx="86" ry="27" stroke="#3DF2E0"/><ellipse cx="190" cy="104" rx="86" ry="27" stroke="#FF5FB0" transform="rotate(60 190 104)"/><ellipse cx="190" cy="104" rx="86" ry="27" stroke="#B89CFF" transform="rotate(-60 190 104)"/></g>
+<g filter="url(#fs)"><circle cx="276" cy="104" r="10" fill="#3DF2E0"/><circle cx="147" cy="29.5" r="10" fill="#FF5FB0"/><circle cx="147" cy="178.5" r="10" fill="#B89CFF"/><circle cx="190" cy="104" r="28" fill="url(#cs)"/></g>
+<circle cx="181" cy="95" r="7" fill="#FFFFFF" opacity="0.9"/>
+</svg>
+    <div><div class="name">نواة</div><div class="sub">من قلب الكيمياء… تدرّبي للتحصيلي</div></div>
+  </div>
+  <h1 class="lesson">لوحة المعلمة</h1>
+  <div class="meta"><span class="chip" id="cInfo">متابعة طالباتك</span></div>
+  <div class="bar" id="bar" hidden><i id="barI"></i></div>
+</div></header>
+
+<style>
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-top:18px}
+.card h2{margin:0 0 6px;font-size:21px;line-height:1.3}
+.muted{color:var(--soft);font-size:15px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:16px;background:var(--cta);color:#17324D;font-weight:900;font-size:19px;cursor:pointer;box-shadow:0 6px 18px rgba(255,122,53,.3);margin-top:16px}
+.btn.ghost{background:transparent;border:2px solid var(--teal);color:var(--teal);box-shadow:none;font-size:17px}
+.easy{display:flex;color:inherit;text-decoration:none;gap:12px;align-items:center;border-color:rgba(24,183,173,.5)}
+.play{width:46px;height:46px;border-radius:50%;background:#18B7AD;flex:none;display:grid;place-items:center}
+.easy b{font-family:'Cairo',sans-serif;font-size:17px}
+.dua{font-size:16px;color:var(--teal);font-weight:700;margin:0}
+ul.rules{margin:8px 0 0;padding-inline-start:20px}
+ul.rules li{margin:4px 0}
+.note{font-size:13px;color:var(--soft);text-align:center;margin-top:14px}
+</style>
+<style>
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-top:18px}
+.card h2{margin:0 0 6px;font-size:21px;line-height:1.3}
+.muted{color:var(--soft);font-size:15px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:16px;background:var(--cta);color:#17324D;font-weight:900;font-size:19px;cursor:pointer;box-shadow:0 6px 18px rgba(255,122,53,.3);margin-top:16px}
+.btn.ghost{background:transparent;border:2px solid var(--teal);color:var(--teal);box-shadow:none;font-size:17px}
+.easy{display:flex;color:inherit;text-decoration:none;gap:12px;align-items:center;border-color:rgba(24,183,173,.5)}
+.play{width:46px;height:46px;border-radius:50%;background:#18B7AD;flex:none;display:grid;place-items:center}
+.easy b{font-family:'Cairo',sans-serif;font-size:17px}
+.dua{font-size:16px;color:var(--teal);font-weight:700;margin:0}
+ul.rules{margin:8px 0 0;padding-inline-start:20px}
+ul.rules li{margin:4px 0}
+.note{font-size:13px;color:var(--soft);text-align:center;margin-top:14px}
+</style>
+<style>
+.qnum{font-size:14px;font-weight:800;color:var(--teal);font-family:'Cairo',sans-serif}
+.qtext{font-size:20px;font-weight:700;line-height:1.55;margin:6px 0 4px}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{display:flex;align-items:center;gap:12px;text-align:start;width:100%;min-height:56px;padding:10px 14px;border:2px solid var(--line);border-radius:16px;background:var(--card);cursor:pointer;font-size:17px;line-height:1.45;transition:transform .15s,border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--teal);transform:translateY(-1px)}
+.opt .l{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;background:var(--bg);font-family:'Cairo',sans-serif}
+.opt.bad{background:var(--bad);border-color:var(--badb);opacity:.75;cursor:default}
+.opt.ok{background:var(--ok);border-color:var(--okb)}
+.opt.ok .l{background:var(--okb);color:#fff}.opt.bad .l{background:var(--badb);color:#fff}
+.opt:disabled{cursor:default}
+.msg{border-radius:16px;padding:12px 14px;margin-top:14px;font-size:16px;border:2px solid}
+.msg b{font-family:'Cairo',sans-serif;display:block;font-size:17px}
+.msg.try{background:var(--bad);border-color:var(--badb)}
+.msg.hint{background:var(--hint);border-color:var(--hintb)}
+.msg.good{background:var(--ok);border-color:var(--okb)}
+.msg .btn.ghost{margin-top:10px;min-height:46px;text-decoration:none}
+@keyframes pop{0%{transform:scale(.96);opacity:0}100%{transform:none;opacity:1}}
+.msg{animation:pop .25s ease-out}
+</style>
+<style>
+.score{display:flex;align-items:center;gap:16px}
+.ring{width:110px;height:110px;flex:none}
+.big{font-family:'Cairo',sans-serif;font-size:40px;font-weight:900;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.st{background:var(--bg);border-radius:14px;padding:8px;text-align:center}
+.st b{display:block;font-family:'Cairo',sans-serif;font-size:22px}
+.st span{font-size:13px;color:var(--soft)}
+.rev{margin:10px 0 0;padding:0;list-style:none}
+.rev li{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.rev li em{display:block;font-style:normal;color:var(--teal);font-weight:700}
+</style>
+<style>
+.timer{font-family:'Cairo',sans-serif}
+.chip.low{background:rgba(224,86,74,.25);border-color:#E0564A;color:#FFD3CF}
+.opt.sel{border-color:var(--teal);background:light-dark(#E6F7F5,#123A3A)}
+.opt.sel .l{background:var(--teal);color:#fff}
+.mast{display:flex;gap:12px;align-items:center;border-color:#FFC93C;background:light-dark(#FFF6DA,#2E2712)}
+.mast svg{flex:none}
+.gain{margin-top:14px;border-radius:16px;padding:12px 14px;background:light-dark(#FFF1D6,#2E2712);border:2px solid #FFC93C;display:grid;gap:2px}
+.gain b{font-family:'Cairo',sans-serif;font-size:24px;color:light-dark(#B05A00,#FFC93C)}
+.gain span{font-size:14px;color:var(--soft)}
+.sec{margin:10px 0 0;padding:0;list-style:none}
+.sec li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:8px 0;font-size:15px}
+.sec b{font-family:'Cairo',sans-serif;white-space:nowrap}
+</style>
+<main style="max-width:1100px;margin:0 auto;padding:0 16px 40px">
+<style>
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-top:18px}
+.fld{min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;font:16px 'Tajawal',sans-serif}
+.btn{width:auto;margin:0;min-height:48px;border:0;border-radius:12px;background:#FF7A35;color:#17324D;font:900 17px 'Cairo',sans-serif;padding:0 18px;cursor:pointer}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.k{background:var(--bg);border-radius:14px;padding:10px;text-align:center}.k b{display:block;font:900 26px 'Cairo',sans-serif}.k span{font-size:13px;color:var(--soft)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:760px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}
+th{font-family:'Cairo',sans-serif;font-size:14px;color:var(--soft);cursor:pointer}
+td.n{text-align:center}
+.late{color:#E0564A;font-weight:800}.good{color:var(--teal);font-weight:800}
+.err{color:#E0564A;font-weight:700;margin-top:8px}
+</style>
+<div class="card" id="login">
+  <h2 style="margin:0 0 8px;font-family:Cairo">دخول المعلمة</h2>
+  <form class="row" id="f"><input class="fld" type="password" id="pass" placeholder="كلمة مرور لوحة المعلمة" autocomplete="current-password"><button class="btn">دخول</button></form>
+  <div class="err" id="err"></div>
+</div>
+<div id="dash" hidden>
+  <div class="card">
+    <div class="row"><label>الشعبة <select class="fld" id="code"><option value="">الكل</option></select></label><button class="btn" id="reload" type="button">تحديث</button></div>
+    <div class="kp" style="margin-top:14px">
+      <div class="k"><b id="kN"></b><span>طالبة مسجّلة</span></div>
+      <div class="k"><b id="kA"></b><span>تدربت هذا الأسبوع</span></div>
+      <div class="k"><b id="kL" class="late"></b><span>لم تتدرب منذ 7 أيام</span></div>
+      <div class="k"><b id="kM" class="good"></b><span>أتقنت الوحدة 1</span></div>
+    </div>
+  </div>
+  <div class="card scroll"><table><thead><tr><th data-s="name">الطالبة</th><th data-s="code">الشعبة</th><th data-s="points">النقاط</th><th data-s="streak">أيام متتالية</th><th data-s="away">آخر تدريب</th><th data-s="attempts">المحاولات</th><th>الضوء والكم</th><th>نظرية الكم</th><th>التوزيع</th><th data-s="t1">تقييم الوحدة 1</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <p class="muted" style="color:var(--soft);font-size:14px">درجات الدروس: أعلى درجة من 10. تقييم الوحدة: أعلى نسبة. الأحمر = لم تتدرب منذ 7 أيام أو أكثر، ويصلك بريد بأسمائهن تلقائيًا.</p>
+</div>
+</main>
+<script src="config.js"></script>
+<script>
+{
+const API=(window.NAWAH_API||'').trim(),$=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let pass='',rows=[],sortK='points',dir=-1;
+async function load(){
+  $('err').textContent=API?'لحظة…':'لم يُضف رابط Apps Script في config.js بعد';if(!API)return;
+  try{const r=await (await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'teacher',pass,code:$('code').value})})).json();
+    if(!r.ok){$('err').textContent=r.err;$('login').hidden=false;$('dash').hidden=true;return}
+    $('err').textContent='';$('login').hidden=true;$('dash').hidden=false;
+    if($('code').options.length===1)r.codes.forEach(c=>$('code').insertAdjacentHTML('beforeend',`<option>${esc(c)}</option>`));
+    rows=r.rows.map(x=>({...x,t1:x.best.test1??-1}));draw();
+  }catch(e){$('err').textContent='تعذّر الاتصال'}
+}
+function draw(){
+  const v=rows.slice().sort((a,b)=>(a[sortK]>b[sortK]?1:a[sortK]<b[sortK]?-1:0)*dir);
+  $('kN').textContent=v.length;$('kA').textContent=v.filter(x=>x.away<7&&x.attempts).length;$('kL').textContent=v.filter(x=>x.away>=7).length;$('kM').textContent=v.filter(x=>x.t1>=90).length;
+  const b=x=>x==null||x<0?'—':x;
+  $('tb').innerHTML=v.map(x=>`<tr><td>${esc(x.name)}<div style="font-size:12px;color:var(--soft)">${esc(x.school)}</div></td><td>${esc(x.code||'—')}</td><td class="n">${x.points||0}</td><td class="n">${x.streak||0}</td><td class="${x.away>=7?'late':''}">${x.away===0?'اليوم':'قبل '+x.away+' يوم'}</td><td class="n">${x.attempts}</td><td class="n">${b(x.best.s1)}</td><td class="n">${b(x.best.s2)}</td><td class="n">${b(x.best.s3)}</td><td class="n ${x.t1>=90?'good':''}">${x.t1<0?'—':x.t1+'%'}</td></tr>`).join('')||'<tr><td colspan="10">لا توجد طالبات مسجّلات بعد.</td></tr>';
+}
+$('f').onsubmit=e=>{e.preventDefault();pass=$('pass').value;load()};
+$('code').onchange=load;$('reload').onclick=load;
+document.querySelector('thead').onclick=e=>{const k=e.target.dataset.s;if(!k)return;dir=sortK===k?-dir:-1;sortK=k;draw()};
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#17324D">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="نواة">
+<title>نواة – تدرّبي للتحصيلي</title>
+<meta name="claude:search" content="منصة تدريب تفاعلية لوحدة الإلكترونات في الذرات في كيمياء الثاني الثانوي استعدادًا لاختبار التحصيلي. تجيب الطالبة عن سؤال واحد في كل مرة، وتظهر لها محاولة ثانية ثم تلميح عند الخطأ وتغذية راجعة عند الصواب. بتصميم منصة نواة: رأس كحلي متوهج بشعار الذرة ومحتوى بلون كريمي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cairo:wght@700;800;900&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: مشجّع ودافئ، صوت معلمة تؤمن بطالباتها
+   IDEA: بطاقة تدريب في دفتر كيمياء مضيء
+   PICTURE: شعار نواة المتوهج وبطاقة السؤال نفسها
+   COLOUR+TYPE: كحلي متوهج للرأس، كريمي للمحتوى، برتقالي للأفعال؛ Cairo للعناوين وTajawal للنص وAref Ruqaa لاسم نواة
+   LAYOUT: عمود واحد بعرض الجوال، رأس ثم بطاقة ثم زر */
+:root{color-scheme:light dark;--bg:light-dark(#FFF8E8,#0E1C2C);--card:light-dark(#FFFFFF,#16293F);--line:light-dark(#F3E6C8,#24405F);--ink:light-dark(#17324D,#F3EBDA);--soft:light-dark(#5B6B7C,#A9B8C8);--teal:light-dark(#0E7C75,#3DD9C8);--ok:light-dark(#E3F6EE,#123D33);--okb:#18A77B;--bad:light-dark(#FDE8E6,#47201F);--badb:#E0564A;--hint:light-dark(#FFF2CC,#3A3116);--hintb:#E8A317;--cta:#FF7A35}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'Tajawal',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.btn{font-family:'Cairo','Tajawal',sans-serif}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #3DF2E0;outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:radial-gradient(circle at 75% 20%,#2A4F78 0%,#17324D 45%,#0B1A2B 100%);color:#FFF8E8;border-radius:0 0 30px 30px;padding:18px 18px 22px}
+.top .in{max-width:560px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:58px;height:52px;flex:none}
+.name{font-family:'Aref Ruqaa',serif;font-size:32px;line-height:1;text-shadow:0 0 14px rgba(255,179,71,.7)}
+.sub{font-size:13px;color:#FFE7A3}
+.lesson{margin:14px 0 0;font-size:26px;font-weight:900;line-height:1.25;text-shadow:0 0 14px rgba(255,179,71,.55)}
+.meta{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.chip{background:rgba(61,242,224,.14);border:1px solid rgba(61,242,224,.45);color:#C6FAF4;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
+.chip.o{background:rgba(255,201,60,.16);border-color:rgba(255,201,60,.5);color:#FFE7A3}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.14);margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3DF2E0,#FFC93C);border-radius:99px;transition:width .4s}
+</style>
+<header class="top"><div class="in">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 380 340" role="img" aria-label="شعار نواة">
+<defs>
+<linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="0.55" stop-color="#FF7A35"/><stop offset="1" stop-color="#F45B9B"/></linearGradient>
+<radialGradient id="cs" cx="0.4" cy="0.4" r="0.7"><stop offset="0" stop-color="#FFF6D6"/><stop offset="0.35" stop-color="#FFC93C"/><stop offset="1" stop-color="#FF7A35"/></radialGradient>
+<radialGradient id="hs" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFB347" stop-opacity="0.75"/><stop offset="1" stop-color="#FF7A35" stop-opacity="0"/></radialGradient>
+<filter id="fs" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g transform="translate(40 120) scale(2)" filter="url(#fs)"><path d="M16 50 C10 128, 140 128, 134 50 L124 54 C126 106, 24 106, 26 54 Z" fill="url(#gs)"/></g>
+<circle cx="190" cy="104" r="92" fill="url(#hs)"/>
+<g filter="url(#fs)" fill="none" stroke-width="6"><ellipse cx="190" cy="104" rx="86" ry="27" stroke="#3DF2E0"/><ellipse cx="190" cy="104" rx="86" ry="27" stroke="#FF5FB0" transform="rotate(60 190 104)"/><ellipse cx="190" cy="104" rx="86" ry="27" stroke="#B89CFF" transform="rotate(-60 190 104)"/></g>
+<g filter="url(#fs)"><circle cx="276" cy="104" r="10" fill="#3DF2E0"/><circle cx="147" cy="29.5" r="10" fill="#FF5FB0"/><circle cx="147" cy="178.5" r="10" fill="#B89CFF"/><circle cx="190" cy="104" r="28" fill="url(#cs)"/></g>
+<circle cx="181" cy="95" r="7" fill="#FFFFFF" opacity="0.9"/>
+</svg>
+    <div><div class="name">نواة</div><div class="sub">من قلب الكيمياء… تدرّبي للتحصيلي</div></div>
+  </div>
+  <h1 class="lesson" id="hTitle">أهلًا بكِ في نواة</h1>
+  <div class="meta"><span class="chip" id="cProg">تدريب الدرس · 10 أسئلة</span><span class="chip o" id="cPts">0 نقطة</span></div>
+  <div class="bar" id="bar" hidden><i id="barI"></i></div>
+</div></header>
+
+<style>
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-top:18px}
+.card h2{margin:0 0 6px;font-size:21px;line-height:1.3}
+.muted{color:var(--soft);font-size:15px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:16px;background:var(--cta);color:#17324D;font-weight:900;font-size:19px;cursor:pointer;box-shadow:0 6px 18px rgba(255,122,53,.3);margin-top:16px}
+.btn.ghost{background:transparent;border:2px solid var(--teal);color:var(--teal);box-shadow:none;font-size:17px}
+.easy{display:flex;color:inherit;text-decoration:none;gap:12px;align-items:center;border-color:rgba(24,183,173,.5)}
+.play{width:46px;height:46px;border-radius:50%;background:#18B7AD;flex:none;display:grid;place-items:center}
+.easy b{font-family:'Cairo',sans-serif;font-size:17px}
+.dua{font-size:16px;color:var(--teal);font-weight:700;margin:0}
+ul.rules{margin:8px 0 0;padding-inline-start:20px}
+ul.rules li{margin:4px 0}
+.note{font-size:13px;color:var(--soft);text-align:center;margin-top:14px}
+</style>
+<style>
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-top:18px}
+.card h2{margin:0 0 6px;font-size:21px;line-height:1.3}
+.muted{color:var(--soft);font-size:15px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:16px;background:var(--cta);color:#17324D;font-weight:900;font-size:19px;cursor:pointer;box-shadow:0 6px 18px rgba(255,122,53,.3);margin-top:16px}
+.btn.ghost{background:transparent;border:2px solid var(--teal);color:var(--teal);box-shadow:none;font-size:17px}
+.easy{display:flex;color:inherit;text-decoration:none;gap:12px;align-items:center;border-color:rgba(24,183,173,.5)}
+.play{width:46px;height:46px;border-radius:50%;background:#18B7AD;flex:none;display:grid;place-items:center}
+.easy b{font-family:'Cairo',sans-serif;font-size:17px}
+.dua{font-size:16px;color:var(--teal);font-weight:700;margin:0}
+ul.rules{margin:8px 0 0;padding-inline-start:20px}
+ul.rules li{margin:4px 0}
+.note{font-size:13px;color:var(--soft);text-align:center;margin-top:14px}
+</style>
+<style>
+.qnum{font-size:14px;font-weight:800;color:var(--teal);font-family:'Cairo',sans-serif}
+.qtext{font-size:20px;font-weight:700;line-height:1.55;margin:6px 0 4px}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{display:flex;align-items:center;gap:12px;text-align:start;width:100%;min-height:56px;padding:10px 14px;border:2px solid var(--line);border-radius:16px;background:var(--card);cursor:pointer;font-size:17px;line-height:1.45;transition:transform .15s,border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--teal);transform:translateY(-1px)}
+.opt .l{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;background:var(--bg);font-family:'Cairo',sans-serif}
+.opt.bad{background:var(--bad);border-color:var(--badb);opacity:.75;cursor:default}
+.opt.ok{background:var(--ok);border-color:var(--okb)}
+.opt.ok .l{background:var(--okb);color:#fff}.opt.bad .l{background:var(--badb);color:#fff}
+.opt:disabled{cursor:default}
+.msg{border-radius:16px;padding:12px 14px;margin-top:14px;font-size:16px;border:2px solid}
+.msg b{font-family:'Cairo',sans-serif;display:block;font-size:17px}
+.msg.try{background:var(--bad);border-color:var(--badb)}
+.msg.hint{background:var(--hint);border-color:var(--hintb)}
+.msg.good{background:var(--ok);border-color:var(--okb)}
+.msg .btn.ghost{margin-top:10px;min-height:46px;text-decoration:none}
+@keyframes pop{0%{transform:scale(.96);opacity:0}100%{transform:none;opacity:1}}
+.msg{animation:pop .25s ease-out}
+</style>
+<style>
+.score{display:flex;align-items:center;gap:16px}
+.ring{width:110px;height:110px;flex:none}
+.big{font-family:'Cairo',sans-serif;font-size:40px;font-weight:900;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.st{background:var(--bg);border-radius:14px;padding:8px;text-align:center}
+.st b{display:block;font-family:'Cairo',sans-serif;font-size:22px}
+.st span{font-size:13px;color:var(--soft)}
+.rev{margin:10px 0 0;padding:0;list-style:none}
+.rev li{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.rev li em{display:block;font-style:normal;color:var(--teal);font-weight:700}
+</style>
+<style>
+.timer{font-family:'Cairo',sans-serif}
+.chip.low{background:rgba(224,86,74,.25);border-color:#E0564A;color:#FFD3CF}
+.opt.sel{border-color:var(--teal);background:light-dark(#E6F7F5,#123A3A)}
+.opt.sel .l{background:var(--teal);color:#fff}
+.mast{display:flex;gap:12px;align-items:center;border-color:#FFC93C;background:light-dark(#FFF6DA,#2E2712)}
+.mast svg{flex:none}
+.gain{margin-top:14px;border-radius:16px;padding:12px 14px;background:light-dark(#FFF1D6,#2E2712);border:2px solid #FFC93C;display:grid;gap:2px}
+.gain b{font-family:'Cairo',sans-serif;font-size:24px;color:light-dark(#B05A00,#FFC93C)}
+.gain span{font-size:14px;color:var(--soft)}
+.sec{margin:10px 0 0;padding:0;list-style:none}
+.sec li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:8px 0;font-size:15px}
+.sec b{font-family:'Cairo',sans-serif;white-space:nowrap}
+</style>
+<main class="wrap">
+<style>
+.back{display:inline-flex;align-items:center;gap:6px;margin-top:14px;min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;font-size:15px}
+.item{display:flex;align-items:center;gap:12px;width:100%;text-align:start;min-height:64px;padding:10px 12px;margin-top:10px;border:2px solid var(--line);border-radius:16px;background:var(--card);cursor:pointer;font-size:16px}
+.item:hover{border-color:var(--teal)}
+.dot{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:'Cairo',sans-serif;font-weight:900;font-size:14px;color:#17324D}
+.item b{display:block;font-family:'Cairo',sans-serif;font-size:17px;line-height:1.3}
+.item small{color:var(--soft);font-size:14px}
+.item .tag{margin-inline-start:auto;white-space:nowrap;font-size:13px;font-weight:800;border-radius:99px;padding:3px 10px;background:var(--bg)}
+.tag.done{background:var(--ok);color:light-dark(#0B5F59,#9FF0DF)}
+.item.test{border-color:#FFC93C;background:light-dark(#FFF6DA,#2E2712)}
+.prog{height:8px;border-radius:99px;background:var(--line);margin-top:10px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#18B7AD,#FFC93C);border-radius:99px}
+.nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.nav button{min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:800;cursor:pointer;font-size:15px}
+.nav button.on{border-color:var(--teal);color:var(--teal)}
+label.f{display:block;margin-top:12px;font-weight:700;font-size:15px}
+.fld{width:100%;min-height:50px;margin-top:6px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;font:16px 'Tajawal',sans-serif}
+.fld:focus{border-color:var(--teal);outline:none}
+.err{color:#E0564A;font-weight:700;margin-top:10px;min-height:1em}
+.tabs{display:flex;gap:6px;background:var(--bg);border-radius:14px;padding:4px;margin-bottom:6px}
+.tabs button{flex:1;min-height:44px;border:0;border-radius:11px;background:transparent;font-weight:800;cursor:pointer;font-family:'Cairo',sans-serif}
+.tabs button.on{background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.away{border-color:#FF8DC6;background:light-dark(#FFEAF4,#3A1F2E)}
+.board{margin:8px 0 0;padding:0;list-style:none}
+.board li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.board .rk{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--bg);flex:none;font-family:'Cairo',sans-serif}
+.board li:nth-child(1) .rk{background:#FFC93C}.board li:nth-child(2) .rk{background:#D9DEE5;color:#17324D}.board li:nth-child(3) .rk{background:#F2B07A;color:#17324D}
+.board li.me{background:light-dark(#E6F7F5,#123A3A);border-radius:12px;padding-inline:8px}
+.board b{margin-inline-start:auto;font-family:'Cairo',sans-serif;white-space:nowrap}
+.certs{display:grid;gap:10px;margin-top:8px}
+.cert{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;border:2px dashed var(--line);font-size:15px}
+.cert.got{border-style:solid;border-color:#FFC93C;background:light-dark(#FFF6DA,#2E2712);cursor:pointer}
+.cert b{font-family:'Cairo',sans-serif;display:block;font-size:16px}
+.sw{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px}
+.sw input{width:22px;height:22px}
+</style>
+
+<section id="vAuth" hidden>
+  <div class="card">
+    <div class="tabs"><button id="tNew" class="on">حساب جديد</button><button id="tOld">لدي حساب</button></div>
+    <form id="fAuth" novalidate>
+      <label class="f">اسمك الثلاثي<input class="fld" id="aName" autocomplete="name" required></label>
+      <div id="newOnly">
+        <label class="f">مدرستك<input class="fld" id="aSchool" list="schools" placeholder="اختاري أو اكتبي اسم مدرستك"></label>
+        <datalist id="schools"><option value="الثانوية الخامسة بجازان"></datalist>
+        <label class="f">صفك<select class="fld" id="aGrade"><option>الثاني الثانوي</option><option>الثالث الثانوي</option><option>الأول الثانوي</option></select></label>
+        <label class="f">رمز المعلمة (اختياري)<input class="fld" id="aCode" placeholder="مثل YH-2-3" dir="ltr"></label>
+      </div>
+      <label class="f">رمز سري من 4 أرقام<input class="fld" id="aPin" inputmode="numeric" maxlength="4" pattern="\d{4}" dir="ltr" autocomplete="off"></label>
+      <div class="muted" id="pinNote">اختاري رمزًا تتذكرينه، تحتاجينه إذا دخلتِ من جهاز آخر.</div>
+      <div class="err" id="aErr" aria-live="polite"></div>
+      <button class="btn" id="aGo">ابدئي رحلتك</button>
+    </form>
+  </div>
+</section>
+
+<section id="vHome" hidden>
+  <div class="card away" id="awayCard" hidden><b style="font-family:'Cairo',sans-serif;font-size:18px">اشتقنا لتدريبك!</b><p style="margin:4px 0 0" id="awayMsg"></p></div>
+  <div class="card">
+    <p class="dua" style="margin:0" id="dua"></p>
+    <div class="muted" style="margin-top:6px">— معلمتك يسرى</div>
+  </div>
+  <div class="card" id="units"></div>
+</section>
+
+<section id="vBoard" hidden>
+  <div class="card">
+    <div class="tabs"><button id="bW" class="on">هذا الأسبوع</button><button id="bM">هذا الشهر</button></div>
+    <ul class="board" id="board"></ul>
+    <label class="sw"><input type="checkbox" id="hideMe"> أخفي اسمي من لوحة المتصدرين</label>
+  </div>
+  <div class="card"><h2>شهاداتك</h2><div class="certs" id="certs"></div></div>
+</section>
+
+<section id="vMe" hidden>
+  <div class="card">
+    <h2 id="meName"></h2>
+    <div class="muted" id="meInfo"></div>
+    <div class="stats">
+      <div class="st"><b id="mePts"></b><span>نقطة</span></div>
+      <div class="st"><b id="meStreak"></b><span>أيام متتالية</span></div>
+      <div class="st"><b id="meTries"></b><span>محاولة</span></div>
+    </div>
+    <label class="f">رمز المعلمة<input class="fld" id="meCode" dir="ltr" disabled></label>
+    <button class="btn ghost" id="logout">تسجيل الخروج من هذا الجهاز</button>
+  </div>
+</section>
+
+<section id="vStart" hidden>
+  <div class="card">
+    <h2 id="sTitle"></h2>
+    <ul class="rules" id="sRules"></ul>
+    <p class="muted" id="best"></p>
+    <button class="btn" id="go"></button>
+  </div>
+  <a class="card easy" id="easyCard" hidden target="_blank" rel="noopener">
+    <span class="play"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M6 3l11 7-11 7z" fill="#FFF8E8"/></svg></span>
+    <div><b>الشرح الميسّر لكِ</b><div class="muted">شرح المعلمة يسرى لهذا الدرس</div></div>
+  </a>
+  <button class="back js-home">رجوع للرئيسية</button>
+</section>
+
+<section id="vQ" hidden>
+  <div class="card">
+    <div class="qnum" id="qNum"></div>
+    <p class="qtext" id="qText"></p>
+    <div class="opts" id="opts"></div>
+    <div id="fb" aria-live="polite"></div>
+    <button class="btn" id="next" hidden>التالي</button>
+  </div>
+  <button class="back" id="quit">إنهاء والرجوع</button>
+</section>
+
+<section id="vR" hidden>
+  <div class="card">
+    <div class="score">
+      <svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="#18B7AD" stroke-width="12" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)"/></svg>
+      <div><div class="big" id="rScore"></div><h2 id="rMsg"></h2></div>
+    </div>
+    <div class="gain"><b id="gain"></b><span id="gainWhy"></span></div>
+    <div class="stats">
+      <div class="st"><b id="rA"></b><span id="rAl"></span></div>
+      <div class="st"><b id="rBest"></b><span id="rBl"></span></div>
+      <div class="st"><b id="rTries"></b><span>محاولات</span></div>
+    </div>
+    <ul class="sec" id="secs"></ul>
+    <button class="btn" id="redo" hidden>راجعي أخطاءك الآن</button>
+    <button class="btn ghost" id="again"></button>
+    <button class="btn ghost js-home">الرئيسية</button>
+  </div>
+  <div class="card mast" id="mast" hidden>
+    <svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#FFC93C"/><path d="M22 9l4 8.5 9 1.2-6.6 6.2 1.7 9L22 29.6 13.9 34l1.7-9L9 18.7l9-1.2z" fill="#FFF8E8"/></svg>
+    <div><b id="mastT"></b><div class="muted" id="mastS"></div></div>
+  </div>
+  <div class="card" id="revCard" hidden><h2>أسئلة احتاجت محاولة ثانية</h2><ul class="rev" id="rev"></ul></div>
+</section>
+
+<nav class="nav" id="nav" hidden><button data-v="home" class="on">الرئيسية</button><button data-v="board">المتصدرات</button><button data-v="me">حسابي</button></nav>
+<p class="note" id="offNote" hidden>المنصة تعمل الآن بدون اتصال بجدول المعلمة: النتائج تُحفظ في هذا الجهاز فقط.</p>
+</main>
+
+<style>
+#certView{position:fixed;inset:0;background:rgba(11,26,43,.75);z-index:20;overflow:auto;padding:16px}
+#certView .paper{max-width:760px;margin:0 auto;background:#FFF8E8;color:#17324D;border-radius:8px;padding:28px 30px;border:10px double #18B7AD;text-align:center;font-family:'Tajawal',sans-serif}
+.paper .hdr{display:flex;justify-content:space-between;align-items:flex-start;font-size:13px;line-height:1.5;text-align:start}
+.paper .ttl{font-family:'Cairo',sans-serif;font-weight:900;font-size:30px;margin:12px 0 4px;color:#0E7C75}
+.paper .who{font-family:'Cairo',sans-serif;font-weight:900;font-size:28px;margin:6px 0;color:#B05A00}
+.paper p{font-size:17px;margin:6px 0}
+.paper .sig{display:flex;justify-content:space-around;margin-top:26px;font-size:15px}
+.paper .sig b{display:block;font-family:'Cairo',sans-serif}
+.certBtns{max-width:760px;margin:12px auto 0;display:flex;gap:10px}
+.certBtns .btn{margin:0}
+@media print{body>*:not(#certView){display:none!important}#certView{position:static;background:none;padding:0}.certBtns{display:none}}
+</style>
+<div id="certView" hidden>
+  <div class="paper" id="paper"></div>
+  <div class="certBtns"><button class="btn" id="cPrint">اطبعيها أو احفظيها PDF</button><button class="btn ghost" id="cClose" style="background:#FFF8E8">إغلاق</button></div>
+</div>
+
+<script src="config.js"></script>
+<script src="bank.js"></script>
+<script>
+{
+const API=(window.NAWAH_API||'').trim();
+const DUAS=['أسأل الله أن يشرح صدركِ، وييسّر أمركِ، ويفتح عليكِ فتوح العارفين، ويكتب لكِ التفوّق في الدنيا والآخرة.','اللهم اجعل العلم نورًا في قلبكِ، وتوفيقًا في دربكِ، وفرحةً لوالديكِ.','أسأل الله أن يرزقكِ الفهم والحفظ، ويجعل تعبكِ اليوم نجاحًا تفخرين به غدًا.','اللهم بارك في وقتكِ وجهدكِ، واكتب لكِ أعلى الدرجات في التحصيلي.','أسأل الله أن يسهّل عليكِ كل صعب، ويثبّتكِ عند الاختبار، ويُريكِ ثمرة اجتهادك.','اللهم وفّقكِ لما تحبين، واجعلكِ من المتفوقات النافعات لدينها ووطنها.'];
+const AWAY=['كل يوم تدريب يقرّبك من هدفك، وعودتك اليوم بداية جديدة.','النجاح خطوات صغيرة متتالية، خطوتك القادمة تنتظرك هنا.','عشرة أسئلة فقط اليوم تكفي لتعودي إلى الطريق.','التحصيلي يكافئ من تتدرب باستمرار، وأنتِ قادرة.'];
+const PICK=[7,8,5],N=10,TIME=25*60,L=['أ','ب','ج','د'],COLORS=['#3DF2E0','#FF8DC6','#B89CFF','#FFC93C','#7AD3FF','#9BE37A'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+async function call(action,data={}){
+  if(!API)throw new Error('offline');
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...data})});
+  return r.json();
+}
+let U=ls.get('nawah-user',null),LOC=ls.get('nawah-local',{pts:0,best:{},tries:{},seen:{},streak:0}),UNITS=[],cur=null,mode='',set=[],i=0,pts=0,first=0,wrong=0,missed=[],ans=[],left=0,tick=null,period='week',lastBoard=null;
+const auth=()=>U?{id:U.id,token:U.token}:{};
+const saveLoc=()=>ls.set('nawah-local',LOC);
+const VIEWS=['vAuth','vHome','vBoard','vMe','vStart','vQ','vR'];
+const show=v=>{for(const x of VIEWS)$(x).hidden=x!==v;$('nav').hidden=!['vHome','vBoard','vMe'].includes(v);window.scrollTo(0,0)};
+const setHead=(t,c,p)=>{$('hTitle').textContent=t;$('cProg').textContent=c;$('cPts').textContent=p??(LOC.pts+' نقطة');$('cPts').classList.remove('low')};
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+const first1=n=>String(n||'').split(/\s+/)[0];
+
+/* ===== التسجيل والدخول ===== */
+let isNew=true;
+const tabAuth=n=>{isNew=n;$('tNew').classList.toggle('on',n);$('tOld').classList.toggle('on',!n);$('newOnly').hidden=!n;$('pinNote').hidden=!n;$('aGo').textContent=n?'ابدئي رحلتك':'دخول';$('aErr').textContent=''};
+$('tNew').onclick=e=>{e.preventDefault();tabAuth(true)};$('tOld').onclick=e=>{e.preventDefault();tabAuth(false)};
+$('fAuth').addEventListener('submit',async e=>{
+  e.preventDefault();const name=$('aName').value.trim().replace(/\s+/g,' '),pin=$('aPin').value.trim();
+  if(name.split(' ').length<2)return $('aErr').textContent='اكتبي اسمك الثلاثي';
+  if(!/^\d{4}$/.test(pin))return $('aErr').textContent='الرمز السري 4 أرقام';
+  $('aGo').disabled=true;$('aErr').textContent='لحظة…';
+  try{
+    const r=await call(isNew?'register':'login',{name,pin,school:$('aSchool').value,grade:$('aGrade').value,code:$('aCode').value.trim()});
+    if(!r.ok){$('aErr').textContent=r.err;return}
+    U=r;ls.set('nawah-user',U);LOC.pts=r.points;saveLoc();await refresh();home();
+  }catch(x){
+    if(!API){U={name,school:$('aSchool').value,teacher:$('aCode').value.trim().toUpperCase(),local:true};ls.set('nawah-user',U);home()}
+    else $('aErr').textContent='تعذّر الاتصال، تأكدي من الإنترنت وحاولي مرة أخرى';
+  }finally{$('aGo').disabled=false}
+});
+async function refresh(){
+  if(!U||U.local||!API)return;
+  try{const r=await call('me',auth());if(r.ok){U={...U,...r};ls.set('nawah-user',U);LOC.pts=r.points;LOC.streak=r.streak;LOC.best={...LOC.best,...r.best};LOC.tries={...LOC.tries,...r.tries};saveLoc()}else if(r.err==='auth'){U=null;ls.set('nawah-user',null);show('vAuth')}}catch(e){}
+}
+
+/* ===== الرئيسية ===== */
+function lessonBest(k){return LOC.best[k]}
+function home(){
+  clearInterval(tick);$('bar').hidden=true;
+  setHead(`أهلًا يا ${first1(U.name)}، جاهزة للتدريب؟`,'منصة نواة');
+  $('dua').textContent=DUAS[Math.floor(Date.now()/864e5)%DUAS.length];
+  const away=U.away>=7;$('awayCard').hidden=!away;if(away)$('awayMsg').textContent=AWAY[U.away%AWAY.length];
+  $('units').innerHTML=UNITS.map((u,ui)=>{
+    const done=u.lessons.filter(l=>(lessonBest(l.k)??-1)>=8).length+((lessonBest('test'+u.id)??-1)>=90?1:0),tot=u.lessons.length+1;
+    return `<h2>الوحدة ${esc(u.id)}: ${esc(u.name)}</h2><div class="muted">أنجزتِ ${done} من ${tot}</div><div class="prog"><i style="width:${done/tot*100}%"></i></div>`+
+    u.lessons.map((l,n)=>{const b=lessonBest(l.k);return `<button class="item" data-u="${ui}" data-l="${n}"><span class="dot" style="background:${COLORS[n%6]}">${n+1}</span><span><b>${esc(l.name)}</b><small>${l.q.length} سؤالًا · تدريب ${N} أسئلة</small></span><span class="tag${(b??-1)>=8?' done':''}">${b==null?'ابدئي':'أعلى درجة '+b+'/'+N}</span></button>`}).join('')+
+    `<button class="item test" data-u="${ui}" data-l="test"><span class="dot" style="background:#FFC93C">★</span><span><b>تقييم نهاية الوحدة</b><small>20 سؤالًا · 25 دقيقة</small></span><span class="tag${(lessonBest('test'+u.id)??-1)>=90?' done':''}">${lessonBest('test'+u.id)==null?'ابدئي':'أعلى نسبة '+lessonBest('test'+u.id)+'%'}</span></button>`}).join('<hr style="border:0;border-top:2px solid var(--line);margin:18px 0">');
+  navOn('home');show('vHome');
+}
+$('units').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b)intro(+b.dataset.u,b.dataset.l)});
+document.addEventListener('click',e=>{if(e.target.closest('.js-home'))home()});
+const navOn=v=>{for(const b of $('nav').children)b.classList.toggle('on',b.dataset.v===v)};
+$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;v==='home'?home():v==='board'?boardView():meView()});
+
+/* ===== البداية ===== */
+function intro(ui,l){
+  const u=UNITS[ui],isT=l==='test',les=isT?null:u.lessons[+l];
+  cur={u,les,isT,key:isT?'test'+u.id:les.k};
+  setHead(isT?`تقييم الوحدة ${u.id}`:les.name,isT?'20 سؤالًا · 25 دقيقة':`تدريب · ${N} أسئلة`);
+  $('sTitle').textContent=isT?'تقييم نهاية الوحدة':'جاهزة يا بطلة؟';
+  const r=isT?['20 سؤالًا من دروس الوحدة، تتغير في كل محاولة.','الوقت 25 دقيقة، وينتهي التقييم تلقائيًا عند انتهائه.','اختاري إجابة واحدة لكل سؤال، والنتيجة تظهر في النهاية.','بعد النتيجة تعود لكِ الأسئلة التي أخطأتِ فيها لتراجعيها مع التلميح.','كل محاولة: 50 نقطة + 5 لكل إجابة صحيحة، و25 إضافية إذا تفوّقتِ على نتيجتك السابقة.','90% فأكثر = إتقان الوحدة وشهادة إتقان من معلمتك.']
+    :['سؤال واحد في كل مرة، والوقت مفتوح.','إذا أخطأتِ: حاولي مرة أخرى، وبعد الخطأ الثاني يظهر لكِ تلميح.','10 نقاط لكل سؤال، و5 نقاط إضافية إذا أصبتِ من أول مرة.','20 نقطة إضافية عن كل يوم تدريب متتالٍ.'];
+  $('sRules').innerHTML=r.map(x=>`<li>${x}</li>`).join('');
+  const b=LOC.best[cur.key],t=LOC.tries[cur.key]||0;
+  $('best').textContent=t?(isT?`أعلى نسبة لكِ: ${b}%`:`أعلى درجة لكِ: ${b} من ${N}`)+` · عدد المحاولات: ${t}`:'';
+  $('go').textContent=isT?'ابدئي التقييم':'ابدئي التدريب';
+  const v=!isT&&les.video;$('easyCard').hidden=!v;if(v)$('easyCard').href=v;
+  show('vStart');
+}
+$('go').onclick=()=>cur.isT?startTest():startPractice(cur.les.q);
+
+function startPractice(list,rv=false){mode=rv?'review':'practice';set=shuf(list).slice(0,rv?list.length:N).map(q=>({...q,ord:shuf([0,1,2,3])}));i=0;pts=0;first=0;missed=[];$('bar').hidden=false;show('vQ');render()}
+function startTest(){
+  mode='test';const seen=new Set(LOC.seen[cur.key]||[]);
+  set=shuf(cur.u.lessons.flatMap((l,n)=>{const a=shuf(l.q);const k=Math.round(20*l.q.length/cur.u.lessons.reduce((s,x)=>s+x.q.length,0));return [...a.filter(q=>!seen.has(q.q)),...a.filter(q=>seen.has(q.q))].slice(0,cur.u.lessons.length===3?PICK[n]:k).map(q=>({...q,sec:n}))})).map(q=>({...q,ord:shuf([0,1,2,3])}));
+  i=0;ans=[];left=TIME;$('bar').hidden=false;clearInterval(tick);
+  const tk=()=>{$('cPts').textContent='الوقت المتبقي '+fmt(Math.max(left,0));$('cPts').classList.toggle('low',left<=120)};tk();
+  tick=setInterval(()=>{left--;tk();if(left<=0)finishTest()},1000);show('vQ');render();
+}
+function render(){
+  const q=set[i];wrong=0;
+  $('qNum').textContent=(mode==='review'?'مراجعة: ':'')+`السؤال ${i+1} من ${set.length}`;
+  $('cProg').textContent=mode==='test'?'تقييم الوحدة':mode==='review'?'مراجعة الأخطاء':`السؤال ${i+1} من ${set.length}`;
+  $('barI').style.width=(i/set.length*100)+'%';
+  $('qText').textContent=q.q;
+  $('opts').innerHTML=q.ord.map((o,k)=>`<button class="opt" data-o="${o}"><span class="l">${L[k]}</span><span>${esc(q.o[o])}</span></button>`).join('');
+  $('fb').innerHTML='';$('next').hidden=mode!=='test';$('next').disabled=true;
+  $('next').textContent=i===set.length-1?(mode==='test'?'أنهي التقييم':'اعرضي نتيجتي'):'التالي';
+}
+$('opts').addEventListener('click',e=>{
+  const b=e.target.closest('.opt');if(!b||b.disabled)return;
+  const q=set[i],o=+b.dataset.o;
+  if(mode==='test'){for(const x of $('opts').children)x.classList.remove('sel');b.classList.add('sel');ans[i]=o;$('next').disabled=false;return}
+  if(o===q.a){
+    b.classList.add('ok');for(const x of $('opts').children)x.disabled=true;
+    let g='';if(mode==='practice'){const gain=10+(wrong===0?5:0);pts+=gain;g=` (+${gain})`}
+    if(wrong===0)first++;else missed.push(q);
+    $('fb').innerHTML=`<div class="msg good"><b>${wrong===0?'أحسنتِ! إجابة صحيحة من أول مرة':'أحسنتِ، وصلتِ للإجابة الصحيحة'}${g}</b>${esc(q.f)}</div>`;
+    $('next').hidden=false;$('next').disabled=false;$('next').focus();
+  }else{
+    wrong++;b.classList.add('bad');b.disabled=true;
+    const les=cur.isT?cur.u.lessons[q.sec]:cur.les,v=les&&les.video;
+    $('fb').innerHTML=wrong===1?`<div class="msg try"><b>حاولي مرة أخرى</b>فكّري بهدوء، أنتِ قريبة.</div>`
+      :`<div class="msg hint"><b>تلميح</b>${esc(q.h)}${v?`<a class="btn ghost" href="${esc(v)}" target="_blank" rel="noopener">تابعي الشرح الميسّر لكِ</a>`:''}</div>`;
+  }
+});
+$('next').onclick=()=>{i++;if(i<set.length)render();else mode==='test'?finishTest():finishPractice()};
+$('quit').onclick=()=>{clearInterval(tick);home()};
+
+async function record(kind,score,total,points){
+  const k=cur.key;LOC.tries[k]=(LOC.tries[k]||0)+1;
+  const val=kind==='test'?Math.round(score/total*100):score;LOC.best[k]=Math.max(LOC.best[k]??-1,val);
+  LOC.pts+=points;saveLoc();
+  if(U.local||!API)return {bonus:0};
+  try{const r=await call('attempt',{...auth(),kind,unit:cur.u.id,lesson:cur.isT?'':cur.les.k,score,total,points});if(r.ok){LOC.pts=r.points;LOC.streak=r.streak;saveLoc();return r}}catch(e){}
+  return {bonus:0};
+}
+function result(o){
+  $('barI').style.width='100%';
+  $('rScore').textContent=o.score;$('rMsg').textContent=o.msg;
+  $('gain').parentElement.hidden=!o.gain;$('gain').textContent='+'+o.gain+' نقطة';$('gainWhy').textContent=o.why||'';
+  $('rA').textContent=o.a;$('rAl').textContent=o.al;$('rBest').textContent=o.best;$('rBl').textContent=o.bl;$('rTries').textContent=o.tries;
+  $('arc').style.strokeDashoffset=314-314*o.ratio;
+  $('secs').innerHTML=o.secs||'';$('redo').hidden=!o.redo;$('again').hidden=!o.again;$('again').textContent=o.again||'';
+  $('mast').hidden=!o.mast;if(o.mast){$('mastT').textContent=o.mast[0];$('mastS').textContent=o.mast[1]}
+  $('revCard').hidden=!o.rev;$('rev').innerHTML=o.rev||'';
+  setHead($('hTitle').textContent,o.head);show('vR');
+}
+async function finishPractice(){
+  let r={bonus:0};if(mode==='practice')r=await record('practice',first,set.length,pts);
+  const k=cur.key;
+  result({score:`${first} / ${set.length}`,ratio:first/set.length,
+    msg:mode==='review'?'أنهيتِ مراجعة أخطائك':first>=9?'ممتازة! أتقنتِ الدرس':first>=7?'رائع، اقتربتِ من الإتقان':'بداية جميلة، والتدريب يصنع الفرق',
+    gain:mode==='practice'?pts+(r.bonus||0):0,why:'10 لكل سؤال + 5 لكل إجابة من أول مرة'+(r.bonus?' + 20 ليوم تدريب متتالٍ':''),
+    a:pts,al:'نقطة',best:cur.isT?(LOC.best[k]??'-')+'%':(LOC.best[k]??'-'),bl:cur.isT?'أعلى نسبة':'أعلى درجة',tries:LOC.tries[k]||0,
+    redo:mode==='practice'&&missed.length,again:cur.isT?'أعيدي التقييم بأسئلة جديدة واكسبي نقاطًا أكثر':'تدرّبي مرة أخرى بأسئلة جديدة',
+    mast:mode==='practice'&&first>=9?['أتقنتِ هذا الدرس!','جاهزة لتقييم نهاية الوحدة']:null,
+    rev:mode==='practice'&&missed.length?missed.map(q=>`<li>${esc(q.q)}<em>${esc(q.o[q.a])}</em></li>`).join(''):'',head:mode==='review'?'انتهت المراجعة':'انتهى التدريب'});
+}
+async function finishTest(){
+  clearInterval(tick);if(mode!=='test')return;mode='done';
+  let ok=0;const per=cur.u.lessons.map(()=>[0,0]);missed=[];
+  set.forEach((q,k)=>{per[q.sec][1]++;if(ans[k]===q.a){ok++;per[q.sec][0]++}else missed.push(q)});
+  const pct=Math.round(ok/set.length*100),k=cur.key,prev=LOC.best[k],perQ=ok*5,up=(prev!=null&&prev>=0&&pct>prev)?25:0,gain=50+perQ+up;
+  const all=new Set([...(LOC.seen[k]||[]),...set.map(q=>q.q)]),tot=cur.u.lessons.reduce((s,x)=>s+x.q.length,0);LOC.seen[k]=all.size>=tot?set.map(q=>q.q):[...all];
+  const r=await record('test',ok,set.length,gain);
+  result({score:`${ok} / ${set.length}`,ratio:ok/set.length,
+    msg:pct>=90?'أتقنتِ الوحدة!':pct>=70?'نتيجة جميلة، راجعي أخطاءك لتصلي للإتقان':'كل محاولة تقرّبك، راجعي أخطاءك وعيدي التقييم',
+    gain:gain+(r.bonus||0),why:`50 لإكمال التقييم + ${perQ} للإجابات الصحيحة`+(up?' + 25 لأنكِ تفوّقتِ على نتيجتك السابقة':'')+(r.bonus?' + 20 ليوم تدريب متتالٍ':''),
+    a:pct+'%',al:'النسبة',best:LOC.best[k]+'%',bl:'أعلى نسبة',tries:LOC.tries[k],
+    secs:cur.u.lessons.map((l,n)=>`<li><span>${esc(l.name)}</span><b>${per[n][0]} من ${per[n][1]}</b></li>`).join(''),
+    redo:missed.length,again:'أعيدي التقييم بأسئلة جديدة واكسبي نقاطًا أكثر',
+    mast:pct>=90?['أتقنتِ الوحدة!','شهادة إتقان الوحدة تنتظرك في صفحة «المتصدرات».']:null,head:'انتهى التقييم'});
+}
+$('redo').onclick=()=>startPractice(missed,true);
+$('again').onclick=()=>cur.isT?startTest():startPractice(cur.les.q);
+
+/* ===== المتصدرات والشهادات ===== */
+async function boardView(){
+  setHead('لوحة المتصدرات',U.teacher?'رمز '+U.teacher:'بدون رمز معلمة');navOn('board');show('vBoard');
+  $('hideMe').checked=!!U.hide;
+  const ul=$('board');
+  if(U.local||!API){ul.innerHTML='<li>تظهر لوحة المتصدرات بعد ربط المنصة بجدول المعلمة.</li>';certs(null);return}
+  if(!U.teacher){ul.innerHTML='<li>لوحة المتصدرات لطالبات المعلمة نفسها. إذا عندك رمز معلمة، سجّلي به حسابًا جديدًا.</li>';certs(null);return}
+  ul.innerHTML='<li>لحظة…</li>';
+  try{
+    const [w,m]=await Promise.all([call('board',{...auth(),period:'week'}),call('board',{...auth(),period:'month'})]);
+    lastBoard={w:w.rows||[],m:m.rows||[]};drawBoard();certs(lastBoard);
+  }catch(e){ul.innerHTML='<li>تعذّر التحميل، تأكدي من الإنترنت.</li>'}
+}
+function drawBoard(){
+  const rows=period==='week'?lastBoard.w:lastBoard.m;
+  $('board').innerHTML=rows.length?rows.map((r,n)=>`<li class="${r.id===U.id?'me':''}"><span class="rk">${n+1}</span><span>${esc(r.name)}</span><b>${r.pts} نقطة</b></li>`).join(''):'<li>لم تتدرب أي طالبة بعد في هذه الفترة. كوني الأولى!</li>';
+}
+$('bW').onclick=()=>{period='week';$('bW').classList.add('on');$('bM').classList.remove('on');if(lastBoard)drawBoard()};
+$('bM').onclick=()=>{period='month';$('bM').classList.add('on');$('bW').classList.remove('on');if(lastBoard)drawBoard()};
+$('hideMe').onchange=async e=>{U.hide=e.target.checked;ls.set('nawah-user',U);try{await call('hide',{...auth(),hide:U.hide});boardView()}catch(x){}};
+function certs(b){
+  const list=[];
+  UNITS.forEach(u=>list.push({t:`إتقان الوحدة ${u.id}`,d:`90% فأكثر في تقييم «${u.name}»`,got:(LOC.best['test'+u.id]??-1)>=90,body:`لإتقانها وحدة «${u.name}» بنسبة ${LOC.best['test'+u.id]}% في تقييم نهاية الوحدة`}));
+  const wk=b&&b.w[0]&&b.w[0].id===U.id,mo=b&&b.m.slice(0,3).findIndex(r=>r.id===U.id);
+  list.push({t:'نجمة الأسبوع',d:'الأولى في لوحة المتصدرات هذا الأسبوع',got:!!wk,body:'لحصولها على المركز الأول في نشاط التدريب هذا الأسبوع'});
+  list.push({t:'من المتميزات الثلاث',d:'من أول ثلاث طالبات هذا الشهر',got:mo>=0&&mo!=null,body:`لحصولها على المركز ${['الأول','الثاني','الثالث'][mo]||''} في نشاط التدريب هذا الشهر`});
+  list.push({t:'المثابرة',d:'30 يومًا متتاليًا من التدريب',got:(LOC.streak||0)>=30,body:'لمثابرتها على التدريب 30 يومًا متتاليًا'});
+  $('certs').innerHTML=list.map((c,n)=>`<div class="cert${c.got?' got':''}" ${c.got?`data-c="${n}" role="button" tabindex="0"`:''}><svg width="36" height="36" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="${c.got?'#FFC93C':'var(--line)'}"/><path d="M22 9l4 8.5 9 1.2-6.6 6.2 1.7 9L22 29.6 13.9 34l1.7-9L9 18.7l9-1.2z" fill="#FFF8E8"/></svg><div><b>${esc(c.t)}</b>${esc(c.got?'حصلتِ عليها! اضغطي لعرضها':c.d)}</div></div>`).join('');
+  $('certs').onclick=e=>{const x=e.target.closest('[data-c]');if(x)openCert(list[+x.dataset.c])};
+}
+function openCert(c){
+  const mine=/الخامسة/.test(U.school||'')&&/جازان/.test(U.school||'');
+  const d=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date());
+  $('paper').innerHTML=`<div class="hdr"><div>${mine?'المملكة العربية السعودية<br>وزارة التعليم<br>إدارة تعليم جازان<br>الثانوية الخامسة بجازان':''}</div><div style="text-align:center">${document.querySelector('.logo').outerHTML}<div style="font-family:'Aref Ruqaa',serif;font-size:30px">نواة</div></div></div>
+  <div class="ttl">شهادة ${esc(c.t)}</div><p>تُمنح الطالبة</p><div class="who">${esc(U.name)}</div><p>${esc(c.body)}</p><p>في منصة نواة لتدريب الكيمياء للتحصيلي، متمنين لها دوام التفوق.</p><p class="muted" style="color:#5B6B7C">${esc(d)}</p>
+  <div class="sig"><div>المعلمة<b>يسرى حكمي</b></div>${mine?'<div>مديرة المدرسة<b>د. عزيزة بكري</b></div>':''}</div>`;
+  $('certView').hidden=false;
+}
+$('cClose').onclick=()=>$('certView').hidden=true;$('cPrint').onclick=()=>window.print();
+
+/* ===== حسابي ===== */
+function meView(){
+  setHead('حسابي','منصة نواة');navOn('me');
+  $('meName').textContent=U.name;$('meInfo').textContent=[U.school,U.grade].filter(Boolean).join(' · ');
+  $('mePts').textContent=LOC.pts;$('meStreak').textContent=LOC.streak||0;$('meTries').textContent=Object.values(LOC.tries).reduce((a,b)=>a+b,0);
+  $('meCode').value=U.teacher||'—';show('vMe');
+}
+$('logout').onclick=()=>{U=null;ls.set('nawah-user',null);LOC={pts:0,best:{},tries:{},seen:{},streak:0};saveLoc();setHead('أهلًا بكِ في نواة','سجّلي لتبدئي','');show('vAuth')};
+
+/* ===== التشغيل ===== */
+(async()=>{
+  $('offNote').hidden=!!API;
+  UNITS=window.NAWAH_BANK||[];
+  if(API){try{const r=await call('bank');if(r.ok&&r.units.length)UNITS=r.units}catch(e){}}
+  if(!U){setHead('أهلًا بكِ في نواة','سجّلي لتبدئي','');show('vAuth');return}
+  home();await refresh();if(!$('vHome').hidden)home();
+})();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
