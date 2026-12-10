@@ -160,7 +160,7 @@ td.n{text-align:center}
 </div>
 <div id="dash" hidden>
   <div class="card">
-    <div class="row"><label>الشعبة <select class="fld" id="code"><option value="">الكل</option></select></label><button class="btn" id="reload" type="button">تحديث</button></div>
+    <div class="row"><label>الشعبة <select class="fld" id="code"><option value="">الكل</option><option value="عام">عام (بدون رمز)</option></select></label><button class="btn" id="reload" type="button">تحديث</button></div>
     <div class="kp" style="margin-top:14px">
       <div class="k"><b id="kN"></b><span>طالبة مسجّلة</span></div>
       <div class="k"><b id="kA"></b><span>تدربت هذا الأسبوع</span></div>
@@ -172,10 +172,10 @@ td.n{text-align:center}
   <p class="muted" style="color:var(--soft);font-size:14px">درجات الدروس: أعلى درجة من 10. تقييم الوحدة: أعلى نسبة. الأحمر = لم تتدرب منذ 7 أيام أو أكثر، ويصلك بريد بأسمائهن تلقائيًا.</p>
 </div>
 </main>
-<script src="config.js"></script>
+<script src="config.js?v=2"></script>
 <script>
 {
-const API=(window.NAWAH_API||'').trim(),$=id=>document.getElementById(id);
+const API=(window.NAWAH_API||'https://script.google.com/macros/s/AKfycbx8iiL0JJ9-7AhQFK-kt2IMGkTt8n0ht9pxiPli59B2_RAlsnOSIlurXLFxoF1wsf3j/exec').trim(),$=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let pass='',rows=[],sortK='points',dir=-1;
 async function load(){

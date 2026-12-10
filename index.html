@@ -302,11 +302,11 @@ label.f{display:block;margin-top:12px;font-weight:700;font-size:15px}
   <div class="certBtns"><button class="btn" id="cPrint">اطبعيها أو احفظيها PDF</button><button class="btn ghost" id="cClose" style="background:#FFF8E8">إغلاق</button></div>
 </div>
 
-<script src="config.js"></script>
+<script src="config.js?v=2"></script>
 <script src="bank.js"></script>
 <script>
 {
-const API=(window.NAWAH_API||'').trim();
+const API=(window.NAWAH_API||'https://script.google.com/macros/s/AKfycbx8iiL0JJ9-7AhQFK-kt2IMGkTt8n0ht9pxiPli59B2_RAlsnOSIlurXLFxoF1wsf3j/exec').trim();
 const DUAS=['أسأل الله أن يشرح صدركِ، وييسّر أمركِ، ويفتح عليكِ فتوح العارفين، ويكتب لكِ التفوّق في الدنيا والآخرة.','اللهم اجعل العلم نورًا في قلبكِ، وتوفيقًا في دربكِ، وفرحةً لوالديكِ.','أسأل الله أن يرزقكِ الفهم والحفظ، ويجعل تعبكِ اليوم نجاحًا تفخرين به غدًا.','اللهم بارك في وقتكِ وجهدكِ، واكتب لكِ أعلى الدرجات في التحصيلي.','أسأل الله أن يسهّل عليكِ كل صعب، ويثبّتكِ عند الاختبار، ويُريكِ ثمرة اجتهادك.','اللهم وفّقكِ لما تحبين، واجعلكِ من المتفوقات النافعات لدينها ووطنها.'];
 const AWAY=['كل يوم تدريب يقرّبك من هدفك، وعودتك اليوم بداية جديدة.','النجاح خطوات صغيرة متتالية، خطوتك القادمة تنتظرك هنا.','عشرة أسئلة فقط اليوم تكفي لتعودي إلى الطريق.','التحصيلي يكافئ من تتدرب باستمرار، وأنتِ قادرة.'];
 const PICK=[7,8,5],N=10,TIME=25*60,L=['أ','ب','ج','د'],COLORS=['#3DF2E0','#FF8DC6','#B89CFF','#FFC93C','#7AD3FF','#9BE37A'];
@@ -475,11 +475,10 @@ $('again').onclick=()=>cur.isT?startTest():startPractice(cur.les.q);
 
 /* ===== المتصدرات والشهادات ===== */
 async function boardView(){
-  setHead('لوحة المتصدرات',U.teacher?'رمز '+U.teacher:'بدون رمز معلمة');navOn('board');show('vBoard');
+  setHead('لوحة المتصدرات',U.teacher?'رمز '+U.teacher:'المتصدرات العامة');navOn('board');show('vBoard');
   $('hideMe').checked=!!U.hide;
   const ul=$('board');
   if(U.local||!API){ul.innerHTML='<li>تظهر لوحة المتصدرات بعد ربط المنصة بجدول المعلمة.</li>';certs(null);return}
-  if(!U.teacher){ul.innerHTML='<li>لوحة المتصدرات لطالبات المعلمة نفسها. إذا عندك رمز معلمة، سجّلي به حسابًا جديدًا.</li>';certs(null);return}
   ul.innerHTML='<li>لحظة…</li>';
   try{
     const [w,m]=await Promise.all([call('board',{...auth(),period:'week'}),call('board',{...auth(),period:'month'})]);
@@ -527,6 +526,7 @@ $('logout').onclick=()=>{U=null;ls.set('nawah-user',null);LOC={pts:0,best:{},tri
   $('offNote').hidden=!!API;
   UNITS=window.NAWAH_BANK||[];
   if(API){try{const r=await call('bank');if(r.ok&&r.units.length)UNITS=r.units}catch(e){}}
+  if(U&&U.local&&API){U=null;ls.set('nawah-user',null);LOC={pts:0,best:{},tries:{},seen:{},streak:0};saveLoc();setHead('أهلًا بكِ في نواة','سجّلي لتبدئي','');show('vAuth');$('aErr').textContent='صارت نواة مربوطة بمعلمتكِ 🎉 سجّلي مرة أخرى لتظهر نتائجكِ لها';return}
   if(!U){setHead('أهلًا بكِ في نواة','سجّلي لتبدئي','');show('vAuth');return}
   home();await refresh();if(!$('vHome').hidden)home();
 })();
