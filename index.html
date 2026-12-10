@@ -189,7 +189,7 @@ label.f{display:block;margin-top:12px;font-weight:700;font-size:15px}
         <label class="f">مدرستك<input class="fld" id="aSchool" list="schools" placeholder="اختاري أو اكتبي اسم مدرستك"></label>
         <datalist id="schools"><option value="الثانوية الخامسة بجازان"></datalist>
         <label class="f">صفك<select class="fld" id="aGrade"><option>الثاني الثانوي</option><option>الثالث الثانوي</option><option>الأول الثانوي</option></select></label>
-        <label class="f">رمز المعلمة (اختياري)<input class="fld" id="aCode" placeholder="مثل YH-2-3" dir="ltr"></label>
+        <label class="f">شعبتك<select class="fld" id="aCode"><option value="-" selected disabled>اختاري شعبتك</option><option value="شعبة 1">شعبة 1</option><option value="شعبة 2">شعبة 2</option><option value="شعبة 3">شعبة 3</option><option value="شعبة 4">شعبة 4</option><option value="شعبة 5">شعبة 5</option><option value="">أخرى (المتصدرات العامة)</option></select></label>
       </div>
       <label class="f">رمز سري من 4 أرقام<input class="fld" id="aPin" inputmode="numeric" maxlength="4" pattern="\d{4}" dir="ltr" autocomplete="off"></label>
       <div class="muted" id="pinNote">اختاري رمزًا تتذكرينه، تحتاجينه إذا دخلتِ من جهاز آخر.</div>
@@ -226,7 +226,7 @@ label.f{display:block;margin-top:12px;font-weight:700;font-size:15px}
       <div class="st"><b id="meStreak"></b><span>أيام متتالية</span></div>
       <div class="st"><b id="meTries"></b><span>محاولة</span></div>
     </div>
-    <label class="f">رمز المعلمة<input class="fld" id="meCode" dir="ltr" disabled></label>
+    <label class="f">الشعبة<input class="fld" id="meCode" disabled></label>
     <button class="btn ghost" id="logout">تسجيل الخروج من هذا الجهاز</button>
   </div>
 </section>
@@ -336,13 +336,14 @@ $('fAuth').addEventListener('submit',async e=>{
   e.preventDefault();const name=$('aName').value.trim().replace(/\s+/g,' '),pin=$('aPin').value.trim();
   if(name.split(' ').length<2)return $('aErr').textContent='اكتبي اسمك الثلاثي';
   if(!/^\d{4}$/.test(pin))return $('aErr').textContent='الرمز السري 4 أرقام';
+  if(isNew&&(!$('aCode').value||$('aCode').value==='-')&&$('aCode').selectedIndex<1)return $('aErr').textContent='اختاري شعبتك من القائمة';
   $('aGo').disabled=true;$('aErr').textContent='لحظة…';
   try{
     const r=await call(isNew?'register':'login',{name,pin,school:$('aSchool').value,grade:$('aGrade').value,code:$('aCode').value.trim()});
     if(!r.ok){$('aErr').textContent=r.err;return}
     U=r;ls.set('nawah-user',U);LOC.pts=r.points;saveLoc();await refresh();home();
   }catch(x){
-    if(!API){U={name,school:$('aSchool').value,teacher:$('aCode').value.trim().toUpperCase(),local:true};ls.set('nawah-user',U);home()}
+    if(!API){U={name,school:$('aSchool').value,teacher:$('aCode').value,local:true};ls.set('nawah-user',U);home()}
     else $('aErr').textContent='تعذّر الاتصال، تأكدي من الإنترنت وحاولي مرة أخرى';
   }finally{$('aGo').disabled=false}
 });
@@ -475,7 +476,7 @@ $('again').onclick=()=>cur.isT?startTest():startPractice(cur.les.q);
 
 /* ===== المتصدرات والشهادات ===== */
 async function boardView(){
-  setHead('لوحة المتصدرات',U.teacher?'رمز '+U.teacher:'المتصدرات العامة');navOn('board');show('vBoard');
+  setHead('لوحة المتصدرات',U.teacher?U.teacher:'المتصدرات العامة');navOn('board');show('vBoard');
   $('hideMe').checked=!!U.hide;
   const ul=$('board');
   if(U.local||!API){ul.innerHTML='<li>تظهر لوحة المتصدرات بعد ربط المنصة بجدول المعلمة.</li>';certs(null);return}

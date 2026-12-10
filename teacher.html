@@ -183,7 +183,7 @@ async function load(){
   try{const r=await (await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'teacher',pass,code:$('code').value})})).json();
     if(!r.ok){$('err').textContent=r.err;$('login').hidden=false;$('dash').hidden=true;return}
     $('err').textContent='';$('login').hidden=true;$('dash').hidden=false;
-    if($('code').options.length===1)r.codes.forEach(c=>$('code').insertAdjacentHTML('beforeend',`<option>${esc(c)}</option>`));
+    if($('code').options.length===2)r.codes.forEach(c=>$('code').lastElementChild.insertAdjacentHTML('beforebegin',`<option>${esc(c)}</option>`));
     rows=r.rows.map(x=>({...x,t1:x.best.test1??-1}));draw();
   }catch(e){$('err').textContent='تعذّر الاتصال'}
 }
