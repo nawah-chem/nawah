@@ -178,9 +178,15 @@ label.f{display:block;margin-top:12px;font-weight:700;font-size:15px}
 .cert b{font-family:'Cairo',sans-serif;display:block;font-size:16px}
 .sw{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px}
 .sw input{width:22px;height:22px}
+.annc{display:flex;align-items:center;gap:12px;margin-top:18px;padding:14px 16px;border-radius:20px;text-decoration:none;color:#FFF8E8;background:radial-gradient(circle at 85% 20%,#2A4F78,#17324D 55%,#0B1A2B);border:2px solid #3DF2E0;box-shadow:0 0 18px rgba(61,242,224,.35)}
+.annc b{display:block;font-family:'Cairo',sans-serif;font-size:18px;line-height:1.35}
+.annc small{display:block;color:#C6FAF4;font-size:14px;margin-top:2px}
+.annc-ic{font-size:30px;flex:none}
+.annc-go{margin-inline-start:auto;flex:none;background:var(--cta);color:#17324D;font-weight:900;border-radius:99px;padding:6px 14px;font-size:15px;white-space:nowrap}
 </style>
 
 <section id="vAuth" hidden>
+  <div class="annc" style="cursor:default"><span class="annc-ic">📢</span><span><b>التقويم الذاتي لمهارات كيمياء ٢</b><small>سجّلي أو ادخلي بحسابك، ثم قيّمي نفسك في المهارات</small></span></div>
   <div class="card">
     <div class="tabs"><button id="tNew" class="on">حساب جديد</button><button id="tOld">لدي حساب</button></div>
     <form id="fAuth" novalidate>
@@ -200,12 +206,12 @@ label.f{display:block;margin-top:12px;font-weight:700;font-size:15px}
 </section>
 
 <section id="vHome" hidden>
+  <a class="annc" href="taqyeem.html"><span class="annc-ic">📢</span><span><b>جديد: التقويم الذاتي لمهارات كيمياء ٢</b><small>نقطة انطلاق خطة المراجعة للاختبارات النهائية، قيّمي نفسك الآن</small></span><span class="annc-go">ابدئي ←</span></a>
   <div class="card away" id="awayCard" hidden><b style="font-family:'Cairo',sans-serif;font-size:18px">اشتقنا لتدريبك!</b><p style="margin:4px 0 0" id="awayMsg"></p></div>
   <div class="card">
     <p class="dua" style="margin:0" id="dua"></p>
     <div class="muted" style="margin-top:6px">— معلمتك يسرى</div>
   </div>
-  <a class="item test" href="taqyeem.html" style="text-decoration:none;color:inherit;margin-top:18px"><span class="dot" style="background:#3DF2E0">✓</span><span><b>التقويم الذاتي للمهارات</b><small>قيّمي مستواك في مهارات كيمياء ٢</small></span><span class="tag">ابدئي</span></a>
   <div class="card" id="units"></div>
 </section>
 
