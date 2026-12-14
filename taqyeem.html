@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#17324D">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="نواة">
+<title>نواة – التقويم الذاتي</title>
+<meta name="claude:search" content="منصة تدريب تفاعلية لوحدة الإلكترونات في الذرات في كيمياء الثاني الثانوي استعدادًا لاختبار التحصيلي. تجيب الطالبة عن سؤال واحد في كل مرة، وتظهر لها محاولة ثانية ثم تلميح عند الخطأ وتغذية راجعة عند الصواب. بتصميم منصة نواة: رأس كحلي متوهج بشعار الذرة ومحتوى بلون كريمي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cairo:wght@700;800;900&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: مشجّع ودافئ، صوت معلمة تؤمن بطالباتها
+   IDEA: بطاقة تدريب في دفتر كيمياء مضيء
+   PICTURE: شعار نواة المتوهج وبطاقة السؤال نفسها
+   COLOUR+TYPE: كحلي متوهج للرأس، كريمي للمحتوى، برتقالي للأفعال؛ Cairo للعناوين وTajawal للنص وAref Ruqaa لاسم نواة
+   LAYOUT: عمود واحد بعرض الجوال، رأس ثم بطاقة ثم زر */
+:root{color-scheme:light dark;--bg:light-dark(#FFF8E8,#0E1C2C);--card:light-dark(#FFFFFF,#16293F);--line:light-dark(#F3E6C8,#24405F);--ink:light-dark(#17324D,#F3EBDA);--soft:light-dark(#5B6B7C,#A9B8C8);--teal:light-dark(#0E7C75,#3DD9C8);--ok:light-dark(#E3F6EE,#123D33);--okb:#18A77B;--bad:light-dark(#FDE8E6,#47201F);--badb:#E0564A;--hint:light-dark(#FFF2CC,#3A3116);--hintb:#E8A317;--cta:#FF7A35}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'Tajawal',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.btn{font-family:'Cairo','Tajawal',sans-serif}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #3DF2E0;outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:radial-gradient(circle at 75% 20%,#2A4F78 0%,#17324D 45%,#0B1A2B 100%);color:#FFF8E8;border-radius:0 0 30px 30px;padding:18px 18px 22px}
+.top .in{max-width:560px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:58px;height:52px;flex:none}
+.name{font-family:'Aref Ruqaa',serif;font-size:32px;line-height:1;text-shadow:0 0 14px rgba(255,179,71,.7)}
+.sub{font-size:13px;color:#FFE7A3}
+.lesson{margin:14px 0 0;font-size:26px;font-weight:900;line-height:1.25;text-shadow:0 0 14px rgba(255,179,71,.55)}
+.meta{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.chip{background:rgba(61,242,224,.14);border:1px solid rgba(61,242,224,.45);color:#C6FAF4;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
+.chip.o{background:rgba(255,201,60,.16);border-color:rgba(255,201,60,.5);color:#FFE7A3}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.14);margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3DF2E0,#FFC93C);border-radius:99px;transition:width .4s}
+</style>
+<header class="top"><div class="in">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 380 340" role="img" aria-label="شعار نواة">
+<defs>
+<linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="0.55" stop-color="#FF7A35"/><stop offset="1" stop-color="#F45B9B"/></linearGradient>
+<radialGradient id="cs" cx="0.4" cy="0.4" r="0.7"><stop offset="0" stop-color="#FFF6D6"/><stop offset="0.35" stop-color="#FFC93C"/><stop offset="1" stop-color="#FF7A35"/></radialGradient>
+<radialGradient id="hs" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFB347" stop-opacity="0.75"/><stop offset="1" stop-color="#FF7A35" stop-opacity="0"/></radialGradient>
+<filter id="fs" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g transform="translate(40 120) scale(2)" filter="url(#fs)"><path d="M16 50 C10 128, 140 128, 134 50 L124 54 C126 106, 24 106, 26 54 Z" fill="url(#gs)"/></g>
+<circle cx="190" cy="104" r="92" fill="url(#hs)"/>
+<g filter="url(#fs)" fill="none" stroke-width="6"><ellipse cx="190" cy="104" rx="86" ry="27" stroke="#3DF2E0"/><ellipse cx="190" cy="104" rx="86" ry="27" stroke="#FF5FB0" transform="rotate(60 190 104)"/><ellipse cx="190" cy="104" rx="86" ry="27" stroke="#B89CFF" transform="rotate(-60 190 104)"/></g>
+<g filter="url(#fs)"><circle cx="276" cy="104" r="10" fill="#3DF2E0"/><circle cx="147" cy="29.5" r="10" fill="#FF5FB0"/><circle cx="147" cy="178.5" r="10" fill="#B89CFF"/><circle cx="190" cy="104" r="28" fill="url(#cs)"/></g>
+<circle cx="181" cy="95" r="7" fill="#FFFFFF" opacity="0.9"/>
+</svg>
+    <div><div class="name">نواة</div><div class="sub">من قلب الكيمياء… تدرّبي للتحصيلي</div></div>
+  </div>
+  <h1 class="lesson" id="hTitle">أهلًا بكِ في نواة</h1>
+  <div class="meta"><span class="chip" id="cProg">تدريب الدرس · 10 أسئلة</span><span class="chip o" id="cPts">0 نقطة</span></div>
+  <div class="bar" id="bar" hidden><i id="barI"></i></div>
+</div></header>
+
+<style>
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-top:18px}
+.card h2{margin:0 0 6px;font-size:21px;line-height:1.3}
+.muted{color:var(--soft);font-size:15px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:16px;background:var(--cta);color:#17324D;font-weight:900;font-size:19px;cursor:pointer;box-shadow:0 6px 18px rgba(255,122,53,.3);margin-top:16px}
+.btn.ghost{background:transparent;border:2px solid var(--teal);color:var(--teal);box-shadow:none;font-size:17px}
+.easy{display:flex;color:inherit;text-decoration:none;gap:12px;align-items:center;border-color:rgba(24,183,173,.5)}
+.play{width:46px;height:46px;border-radius:50%;background:#18B7AD;flex:none;display:grid;place-items:center}
+.easy b{font-family:'Cairo',sans-serif;font-size:17px}
+.dua{font-size:16px;color:var(--teal);font-weight:700;margin:0}
+ul.rules{margin:8px 0 0;padding-inline-start:20px}
+ul.rules li{margin:4px 0}
+.note{font-size:13px;color:var(--soft);text-align:center;margin-top:14px}
+</style>
+<style>
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-top:18px}
+.card h2{margin:0 0 6px;font-size:21px;line-height:1.3}
+.muted{color:var(--soft);font-size:15px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:16px;background:var(--cta);color:#17324D;font-weight:900;font-size:19px;cursor:pointer;box-shadow:0 6px 18px rgba(255,122,53,.3);margin-top:16px}
+.btn.ghost{background:transparent;border:2px solid var(--teal);color:var(--teal);box-shadow:none;font-size:17px}
+.easy{display:flex;color:inherit;text-decoration:none;gap:12px;align-items:center;border-color:rgba(24,183,173,.5)}
+.play{width:46px;height:46px;border-radius:50%;background:#18B7AD;flex:none;display:grid;place-items:center}
+.easy b{font-family:'Cairo',sans-serif;font-size:17px}
+.dua{font-size:16px;color:var(--teal);font-weight:700;margin:0}
+ul.rules{margin:8px 0 0;padding-inline-start:20px}
+ul.rules li{margin:4px 0}
+.note{font-size:13px;color:var(--soft);text-align:center;margin-top:14px}
+</style>
+<style>
+.qnum{font-size:14px;font-weight:800;color:var(--teal);font-family:'Cairo',sans-serif}
+.qtext{font-size:20px;font-weight:700;line-height:1.55;margin:6px 0 4px}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{display:flex;align-items:center;gap:12px;text-align:start;width:100%;min-height:56px;padding:10px 14px;border:2px solid var(--line);border-radius:16px;background:var(--card);cursor:pointer;font-size:17px;line-height:1.45;transition:transform .15s,border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--teal);transform:translateY(-1px)}
+.opt .l{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;background:var(--bg);font-family:'Cairo',sans-serif}
+.opt.bad{background:var(--bad);border-color:var(--badb);opacity:.75;cursor:default}
+.opt.ok{background:var(--ok);border-color:var(--okb)}
+.opt.ok .l{background:var(--okb);color:#fff}.opt.bad .l{background:var(--badb);color:#fff}
+.opt:disabled{cursor:default}
+.msg{border-radius:16px;padding:12px 14px;margin-top:14px;font-size:16px;border:2px solid}
+.msg b{font-family:'Cairo',sans-serif;display:block;font-size:17px}
+.msg.try{background:var(--bad);border-color:var(--badb)}
+.msg.hint{background:var(--hint);border-color:var(--hintb)}
+.msg.good{background:var(--ok);border-color:var(--okb)}
+.msg .btn.ghost{margin-top:10px;min-height:46px;text-decoration:none}
+@keyframes pop{0%{transform:scale(.96);opacity:0}100%{transform:none;opacity:1}}
+.msg{animation:pop .25s ease-out}
+</style>
+<style>
+.score{display:flex;align-items:center;gap:16px}
+.ring{width:110px;height:110px;flex:none}
+.big{font-family:'Cairo',sans-serif;font-size:40px;font-weight:900;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.st{background:var(--bg);border-radius:14px;padding:8px;text-align:center}
+.st b{display:block;font-family:'Cairo',sans-serif;font-size:22px}
+.st span{font-size:13px;color:var(--soft)}
+.rev{margin:10px 0 0;padding:0;list-style:none}
+.rev li{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.rev li em{display:block;font-style:normal;color:var(--teal);font-weight:700}
+</style>
+<style>
+.timer{font-family:'Cairo',sans-serif}
+.chip.low{background:rgba(224,86,74,.25);border-color:#E0564A;color:#FFD3CF}
+.opt.sel{border-color:var(--teal);background:light-dark(#E6F7F5,#123A3A)}
+.opt.sel .l{background:var(--teal);color:#fff}
+.mast{display:flex;gap:12px;align-items:center;border-color:#FFC93C;background:light-dark(#FFF6DA,#2E2712)}
+.mast svg{flex:none}
+.gain{margin-top:14px;border-radius:16px;padding:12px 14px;background:light-dark(#FFF1D6,#2E2712);border:2px solid #FFC93C;display:grid;gap:2px}
+.gain b{font-family:'Cairo',sans-serif;font-size:24px;color:light-dark(#B05A00,#FFC93C)}
+.gain span{font-size:14px;color:var(--soft)}
+.sec{margin:10px 0 0;padding:0;list-style:none}
+.sec li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:8px 0;font-size:15px}
+.sec b{font-family:'Cairo',sans-serif;white-space:nowrap}
+</style>
+<main class="wrap">
+<style>
+.back{display:inline-flex;align-items:center;gap:6px;margin-top:14px;min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;font-size:15px}
+.item{display:flex;align-items:center;gap:12px;width:100%;text-align:start;min-height:64px;padding:10px 12px;margin-top:10px;border:2px solid var(--line);border-radius:16px;background:var(--card);cursor:pointer;font-size:16px}
+.item:hover{border-color:var(--teal)}
+.dot{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:'Cairo',sans-serif;font-weight:900;font-size:14px;color:#17324D}
+.item b{display:block;font-family:'Cairo',sans-serif;font-size:17px;line-height:1.3}
+.item small{color:var(--soft);font-size:14px}
+.item .tag{margin-inline-start:auto;white-space:nowrap;font-size:13px;font-weight:800;border-radius:99px;padding:3px 10px;background:var(--bg)}
+.tag.done{background:var(--ok);color:light-dark(#0B5F59,#9FF0DF)}
+.item.test{border-color:#FFC93C;background:light-dark(#FFF6DA,#2E2712)}
+.prog{height:8px;border-radius:99px;background:var(--line);margin-top:10px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#18B7AD,#FFC93C);border-radius:99px}
+.nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.nav button{min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:800;cursor:pointer;font-size:15px}
+.nav button.on{border-color:var(--teal);color:var(--teal)}
+label.f{display:block;margin-top:12px;font-weight:700;font-size:15px}
+.fld{width:100%;min-height:50px;margin-top:6px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;font:16px 'Tajawal',sans-serif}
+.fld:focus{border-color:var(--teal);outline:none}
+.err{color:#E0564A;font-weight:700;margin-top:10px;min-height:1em}
+.tabs{display:flex;gap:6px;background:var(--bg);border-radius:14px;padding:4px;margin-bottom:6px}
+.tabs button{flex:1;min-height:44px;border:0;border-radius:11px;background:transparent;font-weight:800;cursor:pointer;font-family:'Cairo',sans-serif}
+.tabs button.on{background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.away{border-color:#FF8DC6;background:light-dark(#FFEAF4,#3A1F2E)}
+.board{margin:8px 0 0;padding:0;list-style:none}
+.board li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.board .rk{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--bg);flex:none;font-family:'Cairo',sans-serif}
+.board li:nth-child(1) .rk{background:#FFC93C}.board li:nth-child(2) .rk{background:#D9DEE5;color:#17324D}.board li:nth-child(3) .rk{background:#F2B07A;color:#17324D}
+.board li.me{background:light-dark(#E6F7F5,#123A3A);border-radius:12px;padding-inline:8px}
+.board b{margin-inline-start:auto;font-family:'Cairo',sans-serif;white-space:nowrap}
+.certs{display:grid;gap:10px;margin-top:8px}
+.cert{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;border:2px dashed var(--line);font-size:15px}
+.cert.got{border-style:solid;border-color:#FFC93C;background:light-dark(#FFF6DA,#2E2712);cursor:pointer}
+.cert b{font-family:'Cairo',sans-serif;display:block;font-size:16px}
+.sw{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px}
+.sw input{width:22px;height:22px}
+</style>
+<style>
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 40px}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:14px;text-align:center;margin-top:10px}
+.legend div{border-radius:12px;padding:8px 4px;font-weight:800}
+.l3{background:var(--ok);color:light-dark(#0B5F59,#9FF0DF)} .l2{background:var(--hint);color:light-dark(#7A5300,#FFE7A3)} .l1{background:var(--bad);color:light-dark(#A3271D,#FFC2BC)}
+.skill h3{margin:0 0 8px;font-size:18px;display:flex;gap:8px;align-items:flex-start}
+.num{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#17324D;color:#FFF8E8;font-size:15px}
+.remind{background:light-dark(#F1FAF9,#12313A);border:1.5px dashed var(--teal);border-radius:14px;padding:10px 12px;font-size:15.5px;margin-bottom:12px}
+.remind b{display:block;color:var(--teal);font-family:'Cairo',sans-serif}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;text-align:start;min-height:52px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:800}
+.opt .d{width:18px;height:18px;border-radius:50%;flex:none}
+.opt[data-v="3"] .d{background:var(--okb)} .opt[data-v="2"] .d{background:var(--hintb)} .opt[data-v="1"] .d{background:var(--badb)}
+.opt[data-v="3"].on{border-color:var(--okb);background:var(--ok)}
+.opt[data-v="2"].on{border-color:var(--hintb);background:var(--hint)}
+.opt[data-v="1"].on{border-color:var(--badb);background:var(--bad)}
+.skill.miss{outline:3px solid var(--badb)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ch{min-width:48px;min-height:44px;border-radius:99px;border:2px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer;padding:0 14px}
+.ch.on{background:#17324D;color:#FFF8E8;border-color:#17324D}
+.sticky{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 4px}
+.err{color:var(--badb);font-weight:800;text-align:center;min-height:1.6em;margin:10px 0}
+.sum{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.sum span{border-radius:12px;padding:8px 14px;font-weight:900}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px;text-align:center}
+th{background:#17324D;color:#FFF8E8;position:sticky;top:0}
+td.n{text-align:start;white-space:nowrap}
+.scroll{overflow:auto;max-height:70vh}
+.stack{display:flex;height:20px;border-radius:8px;overflow:hidden;background:var(--line)}
+.stack span{display:block;height:100%}
+.srow{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;margin:12px 0;font-size:14.5px}
+.srow>div:first-child{grid-column:1/-1;font-weight:800}
+</style>
+
+<div class="wrap">
+<section id="vLoad"><div class="card muted" style="text-align:center">لحظة…</div></section>
+
+<section id="vLogin" hidden>
+  <div class="card">
+    <h2>ادخلي بحسابك في نواة</h2>
+    <form id="fLogin">
+      <label class="f">اسمك الثلاثي<input class="fld" id="lName" autocomplete="name"></label>
+      <label class="f">رمزك السري (4 أرقام)<input class="fld" id="lPin" inputmode="numeric" maxlength="4" type="password"></label>
+      <div class="err" id="lErr"></div>
+      <button class="btn" id="lGo">دخول</button>
+    </form>
+    <p class="muted" style="text-align:center">ليس لديك حساب؟ <a href="index.html" style="color:var(--teal);font-weight:800">سجّلي في نواة</a> ثم ارجعي لهذا الرابط.</p>
+  </div>
+</section>
+
+<section id="vForm" hidden>
+  <div class="card">
+    <p style="margin:0"><b>عزيزتي الطالبة،</b><br>يهدف هذا التقويم الذاتي إلى تحديد نقطة الانطلاق في خطة المراجعة والاستعداد للاختبارات النهائية. نرجو أن تقيّمي مستواك في كل مهارة بدقة وصدق، فدقة تقييمك تساعدنا على اختيار الدعم المناسب لك.</p>
+    <p style="margin:8px 0 0">وتذكّري أن حاجتك إلى المراجعة أو الدعم ليست ضعفًا، بل هي الخطوة الأولى نحو التمكّن.</p>
+  </div>
+  <div class="card">
+    <div id="who" style="font-weight:800"></div>
+    <div class="muted" id="lastNote"></div>
+    <label class="f" style="margin-top:12px">رقم مجموعتك</label>
+    <div class="chips" id="grp"></div>
+    <div class="legend"><div class="l3">🟢 متمكنة منها</div><div class="l2">🟡 أحتاج إلى مراجعة</div><div class="l1">🔴 أحتاج إلى دعم إضافي</div></div>
+    <p class="muted" style="margin:10px 0 0">اقرئي التذكير في كل مهارة، ثم اختاري المستوى الذي يصف حالتك الآن.</p>
+  </div>
+  <div class="sticky"><div class="prog"><i id="pI" style="width:0"></i></div><div class="muted" id="pT" style="text-align:center"></div></div>
+  <div id="skills"></div>
+  <div class="card">
+    <label class="f" style="margin-top:0">ما أكثر مهارة تحتاجين فيها إلى مساعدة؟ ولماذا؟ (اختياري)<textarea class="fld" id="note" rows="3"></textarea></label>
+  </div>
+  <div class="err" id="err"></div>
+  <button class="btn" id="send">إرسال التقييم</button>
+</section>
+
+<section id="vDone" hidden>
+  <div class="card" style="text-align:center">
+    <div style="font-size:54px">🌷</div>
+    <h2>شكرًا لكِ</h2>
+    <p>وصل تقييمك، ونبدأ معًا خطة المراجعة نحو التمكّن 💪</p>
+    <div class="sum" id="sum"></div>
+    <a class="btn ghost" href="index.html" style="margin-top:16px;text-decoration:none">الذهاب إلى نواة</a>
+  </div>
+</section>
+
+<section id="vTeacher" hidden>
+  <div class="card" id="tLogin">
+    <h2>نتائج التقويم الذاتي</h2>
+    <form id="fT"><label class="f">كلمة مرور لوحة المعلمة<input class="fld" type="password" id="tPass" autocomplete="current-password"></label>
+    <div class="err" id="tErr"></div><button class="btn">عرض النتائج</button></form>
+  </div>
+  <div id="tRes" hidden>
+    <div class="card">
+      <b>تصفية</b>
+      <div class="chips" id="fSec"></div>
+      <div class="chips" id="fGrp"></div>
+      <p id="tCount" style="margin:10px 0 0;font-weight:900"></p>
+    </div>
+    <div class="card"><h2>المهارات من الأكثر حاجة إلى الأقل</h2><div id="tStats"></div></div>
+    <div class="card"><h2>تقييم كل طالبة</h2><div class="muted">🟢 متمكنة · 🟡 مراجعة · 🔴 دعم إضافي</div><div class="scroll" style="margin-top:8px"><table id="tTbl"></table></div></div>
+  </div>
+</section>
+</div>
+
+<script src="config.js?v=2"></script>
+<script>
+{
+const API=(window.NAWAH_API||'').trim();
+const $=id=>document.getElementById(id);
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+async function call(action,data={}){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...data})});return r.json()}
+const VIEWS=['vLoad','vLogin','vForm','vDone','vTeacher'];
+const show=v=>{for(const x of VIEWS)$(x).hidden=x!==v;window.scrollTo(0,0)};
+const LV={3:'متمكنة منها',2:'أحتاج إلى مراجعة',1:'أحتاج إلى دعم إضافي'},EM={3:'🟢',2:'🟡',1:'🔴'};
+const setHead=(t,c)=>{$('hTitle').textContent=t;$('cProg').textContent=c;$('cPts').hidden=true};
+let U=ls.get('nawah-user',null),SK=[],R={},G='';
+
+/* ===== الطالبة ===== */
+async function start(){
+  setHead('التقويم الذاتي للمهارات','كيمياء ٢ · نقطة انطلاق المراجعة');
+  if(!U||!U.id||!U.token){show('vLogin');return}
+  show('vLoad');
+  try{
+    const [s,m]=await Promise.all([call('tqSkills'),call('tqMine',{id:U.id,token:U.token})]);
+    if(m.err==='auth'){U=null;ls.set('nawah-user',null);show('vLogin');return}
+    if(!s.ok||!m.ok)throw new Error(s.err||m.err);
+    SK=s.skills;buildForm(m);
+  }catch(e){$('vLoad').firstElementChild.textContent='تعذّر الاتصال، تأكدي من الإنترنت ثم أعيدي فتح الرابط.'}
+}
+$('fLogin').addEventListener('submit',async e=>{
+  e.preventDefault();const name=$('lName').value.trim().replace(/\s+/g,' '),pin=$('lPin').value.trim();
+  if(name.split(' ').length<2)return $('lErr').textContent='اكتبي اسمك كما سجّلتِه في نواة';
+  if(!/^\d{4}$/.test(pin))return $('lErr').textContent='الرمز السري 4 أرقام';
+  $('lGo').disabled=true;$('lErr').textContent='لحظة…';
+  try{const r=await call('login',{name,pin});if(!r.ok){$('lErr').textContent=r.err||'تعذّر الدخول';return}U=r;ls.set('nawah-user',U);start()}
+  catch(x){$('lErr').textContent='تعذّر الاتصال، حاولي مرة أخرى'}finally{$('lGo').disabled=false}
+});
+function prog(){const d=SK.filter(s=>R[s.n]).length;$('pI').style.width=(d/SK.length*100)+'%';$('pT').textContent='أنجزتِ '+AR(d)+' من '+AR(SK.length)+' مهارة'}
+function buildForm(m){
+  $('who').textContent='أهلًا '+String(m.name||U.name||'').split(' ')[0]+(m.code?' · '+m.code:'');
+  if(m.last){G=m.last.group||'';$('lastNote').textContent='أرسلتِ تقييمك من قبل، ويمكنك تحديثه الآن إذا تغيّر مستواك.'}
+  const g=$('grp');g.textContent='';
+  for(let k=1;k<=9;k++){const b=el('button','ch'+(String(k)===G?' on':''),AR(k));b.type='button';b.onclick=()=>{[...g.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');G=String(k)};g.appendChild(b)}
+  const box=$('skills');box.textContent='';
+  SK.forEach((s,i)=>{
+    const c=el('div','card skill');c.id='sk'+s.n;
+    const h=el('h3');h.append(el('span','num',AR(i+1)),el('span',null,s.title));c.appendChild(h);
+    if(s.remind){const r=el('div','remind');r.appendChild(el('b',null,'تذكير'));s.remind.split('\n').forEach(l=>{const d=el('div',null,l);d.dir='auto';r.appendChild(d)});c.appendChild(r)}
+    const o=el('div','opts');
+    [3,2,1].forEach(v=>{const b=el('button','opt');b.type='button';b.dataset.v=v;b.append(el('span','d'),el('span',null,LV[v]));
+      b.onclick=()=>{[...o.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');R[s.n]=v;c.classList.remove('miss');prog()};o.appendChild(b)});
+    c.appendChild(o);box.appendChild(c);
+  });
+  prog();show('vForm');
+}
+$('send').onclick=async()=>{
+  const err=$('err');err.textContent='';
+  if(!G)return err.textContent='اختاري رقم مجموعتك.';
+  const miss=SK.filter(s=>!R[s.n]);
+  if(miss.length){miss.forEach(s=>$('sk'+s.n).classList.add('miss'));err.textContent='بقيت مهارات لم تقيّميها، وهي محددة باللون الأحمر.';$('sk'+miss[0].n).scrollIntoView({behavior:'smooth',block:'center'});return}
+  const b=$('send');b.disabled=true;b.textContent='جارٍ الإرسال…';
+  try{
+    const r=await call('tqSave',{id:U.id,token:U.token,group:G,ratings:R,note:$('note').value.trim()});
+    if(!r.ok)throw new Error(r.err);
+    const s=$('sum');s.textContent='';[[3,'l3'],[2,'l2'],[1,'l1']].forEach(([k,c])=>s.appendChild(el('span',c,EM[k]+' '+AR(Object.values(R).filter(v=>v===k).length))));
+    show('vDone');
+  }catch(e){err.textContent='لم يصل التقييم، تأكدي من الاتصال وحاولي مرة أخرى.';b.disabled=false;b.textContent='إرسال التقييم'}
+};
+
+/* ===== المعلمة ===== */
+let ALL=[],TS=[],fS='all',fG='all';
+$('fT').addEventListener('submit',async e=>{
+  e.preventDefault();$('tErr').textContent='لحظة…';
+  try{const r=await call('tqAll',{pass:$('tPass').value});if(!r.ok){$('tErr').textContent=r.err;return}
+    ALL=r.rows;TS=r.skills;$('tLogin').hidden=true;$('tRes').hidden=false;filters();renderT()}
+  catch(x){$('tErr').textContent='تعذّر الاتصال، حاولي مرة أخرى'}
+});
+function filters(){
+  const secs=[...new Set(ALL.map(r=>r.section).filter(Boolean))].sort();
+  const mk=(box,vals,lab,set)=>{box.textContent='';['all',...vals].forEach(v=>{const b=el('button','ch'+(v==='all'?' on':''),v==='all'?lab:(/^\d+$/.test(v)?AR(v):v));b.type='button';b.onclick=()=>{[...box.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');set(v);renderT()};box.appendChild(b)})};
+  mk($('fSec'),secs,'كل الشعب',v=>fS=v);mk($('fGrp'),['1','2','3','4','5','6','7','8','9'],'كل المجموعات',v=>fG=v);
+}
+function renderT(){
+  const rows=ALL.filter(r=>(fS==='all'||r.section===fS)&&(fG==='all'||r.group===fG));
+  $('tCount').textContent='عدد الطالبات: '+AR(rows.length);
+  const st=TS.map((s,i)=>{const c={1:0,2:0,3:0};rows.forEach(r=>{const v=r.ratings[s.n];if(v)c[v]++});return{s,i,c,need:c[1]*2+c[2]}}).sort((a,b)=>b.need-a.need);
+  const box=$('tStats');box.textContent='';
+  st.forEach(({s,i,c})=>{const t=(c[1]+c[2]+c[3])||1,row=el('div','srow');row.appendChild(el('div',null,AR(i+1)+'. '+s.title));
+    const k=el('div','stack');[[3,'var(--okb)'],[2,'var(--hintb)'],[1,'var(--badb)']].forEach(([v,col])=>{const x=el('span');x.style.width=(c[v]/t*100)+'%';x.style.background=col;k.appendChild(x)});
+    row.appendChild(k);row.appendChild(el('div',null,'🟢'+AR(c[3])+' 🟡'+AR(c[2])+' 🔴'+AR(c[1])));box.appendChild(row)});
+  const tb=$('tTbl');tb.textContent='';const hr=el('tr');['الطالبة','الشعبة','م'].concat(TS.map((s,i)=>AR(i+1))).forEach(h=>hr.appendChild(el('th',null,h)));tb.appendChild(hr);
+  rows.slice().sort((a,b)=>(a.group+a.name).localeCompare(b.group+b.name,'ar')).forEach(r=>{const tr=el('tr');tr.appendChild(el('td','n',r.name));tr.appendChild(el('td',null,r.section));tr.appendChild(el('td',null,AR(r.group)));
+    TS.forEach(s=>{const v=r.ratings[s.n];const td=el('td',v?'l'+v:'',v?EM[v]:'—');tr.appendChild(td)});if(r.note)tr.title=r.note;tb.appendChild(tr)});
+}
+
+if(new URLSearchParams(location.search).has('teacher')){setHead('نتائج التقويم الذاتي','لوحة المعلمة');show('vTeacher')}else start();
+}
+</script>
+</body>
+</html>
