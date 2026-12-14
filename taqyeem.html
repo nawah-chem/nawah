@@ -339,6 +339,7 @@ $('send').onclick=async()=>{
   if(!G)return err.textContent='اختاري رقم مجموعتك.';
   const miss=SK.filter(s=>!R[s.n]);
   if(miss.length){miss.forEach(s=>$('sk'+s.n).classList.add('miss'));err.textContent='بقيت مهارات لم تقيّميها، وهي محددة باللون الأحمر.';$('sk'+miss[0].n).scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(PREVIEW){const s=$('sum');s.textContent='';[[3,'l3'],[2,'l2'],[1,'l1']].forEach(([k,c])=>s.appendChild(el('span',c,EM[k]+' '+AR(Object.values(R).filter(v=>v===k).length))));show('vDone');return}
   const b=$('send');b.disabled=true;b.textContent='جارٍ الإرسال…';
   try{
     const r=await call('tqSave',{id:U.id,token:U.token,group:G,ratings:R,note:$('note').value.trim()});
@@ -374,7 +375,13 @@ function renderT(){
     TS.forEach(s=>{const v=r.ratings[s.n];const td=el('td',v?'l'+v:'',v?EM[v]:'—');tr.appendChild(td)});if(r.note)tr.title=r.note;tb.appendChild(tr)});
 }
 
-if(new URLSearchParams(location.search).has('teacher')){setHead('نتائج التقويم الذاتي','لوحة المعلمة');show('vTeacher')}else start();
+const QS=new URLSearchParams(location.search),PREVIEW=QS.has('preview');
+async function preview(){
+  setHead('التقويم الذاتي للمهارات','معاينة المعلمة · لا يُحفظ شيء');show('vLoad');
+  try{const s=await call('tqSkills');if(!s.ok)throw 0;SK=s.skills;U={name:'معاينة المعلمة'};buildForm({name:'معاينة',code:'نسخة المعاينة'})}
+  catch(e){$('vLoad').firstElementChild.textContent='تعذّر تحميل المهارات، تأكدي من الإنترنت.'}
+}
+if(QS.has('teacher')){setHead('نتائج التقويم الذاتي','لوحة المعلمة');show('vTeacher')}else if(PREVIEW)preview();else start();
 }
 </script>
 </body>
