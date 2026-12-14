@@ -362,6 +362,8 @@ async function refresh(){
 
 /* ===== الرئيسية ===== */
 function lessonBest(k){return LOC.best[k]}
+// قفل تقييم نهاية الوحدة (البعدي) حتى ينتهي التدريب: غيّريها إلى false للفتح
+const TEST_LOCKED=true;
 function home(){
   clearInterval(tick);$('bar').hidden=true;
   setHead(`أهلًا يا ${first1(U.name)}، جاهزة للتدريب؟`,'منصة نواة');
@@ -371,10 +373,10 @@ function home(){
     const done=u.lessons.filter(l=>(lessonBest(l.k)??-1)>=8).length+((lessonBest('test'+u.id)??-1)>=90?1:0),tot=u.lessons.length+1;
     return `<h2>الوحدة ${esc(u.id)}: ${esc(u.name)}</h2><div class="muted">أنجزتِ ${done} من ${tot}</div><div class="prog"><i style="width:${done/tot*100}%"></i></div>`+
     u.lessons.map((l,n)=>{const b=lessonBest(l.k);return `<button class="item" data-u="${ui}" data-l="${n}"><span class="dot" style="background:${COLORS[n%6]}">${n+1}</span><span><b>${esc(l.name)}</b><small>${l.q.length} سؤالًا · تدريب ${N} أسئلة</small></span><span class="tag${(b??-1)>=8?' done':''}">${b==null?'ابدئي':'أعلى درجة '+b+'/'+N}</span></button>`}).join('')+
-    `<button class="item test" data-u="${ui}" data-l="test"><span class="dot" style="background:#FFC93C">★</span><span><b>تقييم نهاية الوحدة</b><small>20 سؤالًا · 25 دقيقة</small></span><span class="tag${(lessonBest('test'+u.id)??-1)>=90?' done':''}">${lessonBest('test'+u.id)==null?'ابدئي':'أعلى نسبة '+lessonBest('test'+u.id)+'%'}</span></button>`}).join('<hr style="border:0;border-top:2px solid var(--line);margin:18px 0">');
+    (TEST_LOCKED?`<div class="item test" style="opacity:.75;cursor:default"><span class="dot" style="background:#C9C2B2">🔒</span><span><b>تقييم نهاية الوحدة</b><small>اختبار تحصيلي بعدي · يُفتح بعد انتهاء التدريب</small></span><span class="tag">مقفل</span></div>`:`<button class="item test" data-u="${ui}" data-l="test"><span class="dot" style="background:#FFC93C">★</span><span><b>تقييم نهاية الوحدة</b><small>20 سؤالًا · 25 دقيقة</small></span><span class="tag${(lessonBest('test'+u.id)??-1)>=90?' done':''}">${lessonBest('test'+u.id)==null?'ابدئي':'أعلى نسبة '+lessonBest('test'+u.id)+'%'}</span></button>`)}).join('<hr style="border:0;border-top:2px solid var(--line);margin:18px 0">');
   navOn('home');show('vHome');
 }
-$('units').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b)intro(+b.dataset.u,b.dataset.l)});
+$('units').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b&&!(TEST_LOCKED&&b.dataset.l==='test'))intro(+b.dataset.u,b.dataset.l)});
 document.addEventListener('click',e=>{if(e.target.closest('.js-home'))home()});
 const navOn=v=>{for(const b of $('nav').children)b.classList.toggle('on',b.dataset.v===v)};
 $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;v==='home'?home():v==='board'?boardView():meView()});
