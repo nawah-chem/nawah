@@ -169,7 +169,7 @@ td.n{text-align:center}
       <div class="k"><b id="kM" class="good"></b><span>أتقنت الوحدة 1</span></div>
     </div>
   </div>
-  <div class="card scroll"><table><thead><tr><th data-s="name">الطالبة</th><th data-s="code">الشعبة</th><th data-s="points">النقاط</th><th data-s="streak">أيام متتالية</th><th data-s="away">آخر تدريب</th><th data-s="attempts">المحاولات</th><th>الضوء والكم</th><th>نظرية الكم</th><th>التوزيع</th><th data-s="t1">تقييم الوحدة 1</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <div class="card scroll"><table><thead><tr><th data-s="name">الطالبة</th><th data-s="code">الشعبة</th><th data-s="points">النقاط</th><th data-s="streak">أيام متتالية</th><th data-s="away">آخر تدريب</th><th data-s="attempts">المحاولات</th><th>الضوء والكم</th><th>نظرية الكم</th><th>التوزيع</th><th data-s="t1">تقييم الوحدة 1 (أعلى)</th><th data-s="f1">أول محاولة</th><th data-s="n1">عدد محاولات التقييم</th></tr></thead><tbody id="tb"></tbody></table></div>
   <p class="muted" style="color:var(--soft);font-size:14px">درجات الدروس: أعلى درجة من 10. تقييم الوحدة: أعلى نسبة. الأحمر = لم تتدرب منذ 7 أيام أو أكثر، ويصلك بريد بأسمائهن تلقائيًا.</p>
 </div>
 </main>
@@ -185,14 +185,16 @@ async function load(){
     if(!r.ok){$('err').textContent=r.err;$('login').hidden=false;$('dash').hidden=true;return}
     $('err').textContent='';$('login').hidden=true;$('dash').hidden=false;
     if($('code').options.length===2)r.codes.forEach(c=>$('code').lastElementChild.insertAdjacentHTML('beforebegin',`<option>${esc(c)}</option>`));
-    rows=r.rows.map(x=>({...x,t1:x.best.test1??-1}));draw();
+    rows=r.rows.map(x=>({...x,t1:x.best.test1??-1,f1:-1,n1:0}));draw();
+    try{const a=await (await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'tqAttempts',pass})})).json();
+      if(a.ok){const m={};a.rows.filter(t=>String(t.unit)==='1').forEach(t=>m[t.name+'|'+t.code]=t);rows.forEach(x=>{const t=m[x.name+'|'+(x.code||'')]||a.rows.find(y=>String(y.unit)==='1'&&y.name===x.name);if(t){x.f1=t.first;x.n1=t.count}});draw()}}catch(e){}
   }catch(e){$('err').textContent='تعذّر الاتصال'}
 }
 function draw(){
   const v=rows.slice().sort((a,b)=>(a[sortK]>b[sortK]?1:a[sortK]<b[sortK]?-1:0)*dir);
   $('kN').textContent=v.length;$('kA').textContent=v.filter(x=>x.away<7&&x.attempts).length;$('kL').textContent=v.filter(x=>x.away>=7).length;$('kM').textContent=v.filter(x=>x.t1>=90).length;
   const b=x=>x==null||x<0?'—':x;
-  $('tb').innerHTML=v.map(x=>`<tr><td>${esc(x.name)}<div style="font-size:12px;color:var(--soft)">${esc(x.school)}</div></td><td>${esc(x.code||'—')}</td><td class="n">${x.points||0}</td><td class="n">${x.streak||0}</td><td class="${x.away>=7?'late':''}">${x.away===0?'اليوم':'قبل '+x.away+' يوم'}</td><td class="n">${x.attempts}</td><td class="n">${b(x.best.s1)}</td><td class="n">${b(x.best.s2)}</td><td class="n">${b(x.best.s3)}</td><td class="n ${x.t1>=90?'good':''}">${x.t1<0?'—':x.t1+'%'}</td></tr>`).join('')||'<tr><td colspan="10">لا توجد طالبات مسجّلات بعد.</td></tr>';
+  $('tb').innerHTML=v.map(x=>`<tr><td>${esc(x.name)}<div style="font-size:12px;color:var(--soft)">${esc(x.school)}</div></td><td>${esc(x.code||'—')}</td><td class="n">${x.points||0}</td><td class="n">${x.streak||0}</td><td class="${x.away>=7?'late':''}">${x.away===0?'اليوم':'قبل '+x.away+' يوم'}</td><td class="n">${x.attempts}</td><td class="n">${b(x.best.s1)}</td><td class="n">${b(x.best.s2)}</td><td class="n">${b(x.best.s3)}</td><td class="n ${x.t1>=90?'good':''}">${x.t1<0?'—':x.t1+'%'}</td><td class="n">${x.f1<0?'—':x.f1+'%'}</td><td class="n ${x.n1>3?'late':''}">${x.n1||'—'}</td></tr>`).join('')||'<tr><td colspan="12">لا توجد طالبات مسجّلات بعد.</td></tr>';
 }
 $('f').onsubmit=e=>{e.preventDefault();pass=$('pass').value;load()};
 $('code').onchange=load;$('reload').onclick=load;
