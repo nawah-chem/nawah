@@ -387,16 +387,37 @@ function intro(ui,l){
   cur={u,les,isT,key:isT?'test'+u.id:les.k};
   setHead(isT?`تقييم الوحدة ${u.id}`:les.name,isT?'20 سؤالًا · 25 دقيقة':`تدريب · ${N} أسئلة`);
   $('sTitle').textContent=isT?'تقييم نهاية الوحدة':'جاهزة يا بطلة؟';
-  const r=isT?['20 سؤالًا من دروس الوحدة، تتغير في كل محاولة.','الوقت 25 دقيقة، وينتهي التقييم تلقائيًا عند انتهائه.','اختاري إجابة واحدة لكل سؤال، والنتيجة تظهر في النهاية.','بعد النتيجة تعود لكِ الأسئلة التي أخطأتِ فيها لتراجعيها مع التلميح.','كل محاولة: 50 نقطة + 5 لكل إجابة صحيحة، و25 إضافية إذا تفوّقتِ على نتيجتك السابقة.','90% فأكثر = إتقان الوحدة وشهادة إتقان من معلمتك.']
+  const r=isT?['20 سؤالًا من دروس الوحدة، تتغير في كل محاولة.','الوقت 25 دقيقة، وينتهي التقييم تلقائيًا عند انتهائه.','لكِ 3 محاولات في اليوم، وبعدها تنفتح المحاولات بعد 24 ساعة.','اختاري إجابة واحدة لكل سؤال، والنتيجة تظهر في النهاية.','بعد النتيجة تعود لكِ الأسئلة التي أخطأتِ فيها لتراجعيها مع التلميح.','كل محاولة: 50 نقطة + 5 لكل إجابة صحيحة، و25 إضافية إذا تفوّقتِ على نتيجتك السابقة.','90% فأكثر = إتقان الوحدة وشهادة إتقان من معلمتك.']
     :['سؤال واحد في كل مرة، والوقت مفتوح.','إذا أخطأتِ: حاولي مرة أخرى، وبعد الخطأ الثاني يظهر لكِ تلميح.','10 نقاط لكل سؤال، و5 نقاط إضافية إذا أصبتِ من أول مرة.','20 نقطة إضافية عن كل يوم تدريب متتالٍ.'];
   $('sRules').innerHTML=r.map(x=>`<li>${x}</li>`).join('');
   const b=LOC.best[cur.key],t=LOC.tries[cur.key]||0;
   $('best').textContent=t?(isT?`أعلى نسبة لكِ: ${b}%`:`أعلى درجة لكِ: ${b} من ${N}`)+` · عدد المحاولات: ${t}`:'';
-  $('go').textContent=isT?'ابدئي التقييم':'ابدئي التدريب';
+  $('go').textContent=isT?'ابدئي التقييم':'ابدئي التدريب';$('go').disabled=false;
   const v=!isT&&les.video;$('easyCard').hidden=!v;if(v)$('easyCard').href=v;
   show('vStart');
 }
-$('go').onclick=()=>cur.isT?startTest():startPractice(cur.les.q);
+// حد المحاولات: 3 محاولات للتقييم خلال 24 ساعة (يُحسب من جدول المعلمة)
+const MAX_TRIES=3,WAIT_MS=24*3600*1000;
+async function gatedTest(btn){
+  if(U.local||!API)return startTest();
+  const old=btn.textContent;btn.disabled=true;btn.textContent='لحظة…';
+  try{
+    const r=await call('tqMyTest',{...auth(),unit:cur.u.id});
+    if(r&&r.ok){
+      const now=Date.now(),rec=(r.times||[]).filter(t=>now-t<WAIT_MS).sort((a,b)=>a-b);
+      if(rec.length>=MAX_TRIES){
+        const until=rec[rec.length-MAX_TRIES]+WAIT_MS,h=Math.ceil((until-now)/3600000);
+        show('vStart');$('best').textContent='';
+        $('best').innerHTML=`<b style="color:var(--badb)">🔒 استخدمتِ محاولاتكِ الثلاث لهذا اليوم.</b><br>تنفتح المحاولات بعد ${h} ساعة تقريبًا. راجعي أخطاءكِ ودروس الوحدة، وارجعي أقوى 💪`;
+        return;
+      }
+      btn.disabled=false;btn.textContent=old;
+      startTest();return;
+    }
+  }catch(e){}
+  btn.disabled=false;btn.textContent=old;startTest();
+}
+$('go').onclick=()=>cur.isT?gatedTest($('go')):startPractice(cur.les.q);
 
 function startPractice(list,rv=false){mode=rv?'review':'practice';set=shuf(list).slice(0,rv?list.length:N).map(q=>({...q,ord:shuf([0,1,2,3])}));i=0;pts=0;first=0;missed=[];$('bar').hidden=false;show('vQ');render()}
 function startTest(){
@@ -482,7 +503,7 @@ async function finishTest(){
     mast:pct>=90?['أتقنتِ الوحدة!','شهادة إتقان الوحدة تنتظرك في صفحة «المتصدرات».']:null,head:'انتهى التقييم'});
 }
 $('redo').onclick=()=>startPractice(missed,true);
-$('again').onclick=()=>cur.isT?startTest():startPractice(cur.les.q);
+$('again').onclick=()=>cur.isT?(intro(UNITS.indexOf(cur.u),'test'),gatedTest($('go'))):startPractice(cur.les.q);
 
 /* ===== المتصدرات والشهادات ===== */
 async function boardView(){
