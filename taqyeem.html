@@ -238,8 +238,6 @@ td.n{text-align:start;white-space:nowrap}
   <div class="card">
     <div id="who" style="font-weight:800"></div>
     <div class="muted" id="lastNote"></div>
-    <label class="f" style="margin-top:12px">رقم مجموعتك</label>
-    <div class="chips" id="grp"></div>
     <div class="legend"><div class="l3">🟢 متمكنة منها</div><div class="l2">🟡 أحتاج إلى مراجعة</div><div class="l1">🔴 أحتاج إلى دعم إضافي</div></div>
     <p class="muted" style="margin:10px 0 0">اقرئي التذكير في كل مهارة، ثم اختاري المستوى الذي يصف حالتك الآن.</p>
   </div>
@@ -272,7 +270,6 @@ td.n{text-align:start;white-space:nowrap}
     <div class="card">
       <b>تصفية</b>
       <div class="chips" id="fSec"></div>
-      <div class="chips" id="fGrp"></div>
       <p id="tCount" style="margin:10px 0 0;font-weight:900"></p>
     </div>
     <div class="card"><h2>المهارات من الأكثر حاجة إلى الأقل</h2><div id="tStats"></div></div>
@@ -320,8 +317,6 @@ function prog(){const d=SK.filter(s=>R[s.n]).length;$('pI').style.width=(d/SK.le
 function buildForm(m){
   $('who').textContent='أهلًا '+String(m.name||U.name||'').split(' ')[0]+(m.code?' · '+m.code:'');
   if(m.last){G=m.last.group||'';$('lastNote').textContent='أرسلتِ تقييمك من قبل، ويمكنك تحديثه الآن إذا تغيّر مستواك.'}
-  const g=$('grp');g.textContent='';
-  for(let k=1;k<=9;k++){const b=el('button','ch'+(String(k)===G?' on':''),AR(k));b.type='button';b.onclick=()=>{[...g.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');G=String(k)};g.appendChild(b)}
   const box=$('skills');box.textContent='';
   SK.forEach((s,i)=>{
     const c=el('div','card skill');c.id='sk'+s.n;
@@ -336,7 +331,6 @@ function buildForm(m){
 }
 $('send').onclick=async()=>{
   const err=$('err');err.textContent='';
-  if(!G)return err.textContent='اختاري رقم مجموعتك.';
   const miss=SK.filter(s=>!R[s.n]);
   if(miss.length){miss.forEach(s=>$('sk'+s.n).classList.add('miss'));err.textContent='بقيت مهارات لم تقيّميها، وهي محددة باللون الأحمر.';$('sk'+miss[0].n).scrollIntoView({behavior:'smooth',block:'center'});return}
   if(PREVIEW){const s=$('sum');s.textContent='';[[3,'l3'],[2,'l2'],[1,'l1']].forEach(([k,c])=>s.appendChild(el('span',c,EM[k]+' '+AR(Object.values(R).filter(v=>v===k).length))));show('vDone');return}
@@ -360,18 +354,18 @@ $('fT').addEventListener('submit',async e=>{
 function filters(){
   const secs=[...new Set(ALL.map(r=>r.section).filter(Boolean))].sort();
   const mk=(box,vals,lab,set)=>{box.textContent='';['all',...vals].forEach(v=>{const b=el('button','ch'+(v==='all'?' on':''),v==='all'?lab:(/^\d+$/.test(v)?AR(v):v));b.type='button';b.onclick=()=>{[...box.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');set(v);renderT()};box.appendChild(b)})};
-  mk($('fSec'),secs,'كل الشعب',v=>fS=v);mk($('fGrp'),['1','2','3','4','5','6','7','8','9'],'كل المجموعات',v=>fG=v);
+  mk($('fSec'),secs,'كل الشعب',v=>fS=v);
 }
 function renderT(){
-  const rows=ALL.filter(r=>(fS==='all'||r.section===fS)&&(fG==='all'||r.group===fG));
+  const rows=ALL.filter(r=>fS==='all'||r.section===fS);
   $('tCount').textContent='عدد الطالبات: '+AR(rows.length);
   const st=TS.map((s,i)=>{const c={1:0,2:0,3:0};rows.forEach(r=>{const v=r.ratings[s.n];if(v)c[v]++});return{s,i,c,need:c[1]*2+c[2]}}).sort((a,b)=>b.need-a.need);
   const box=$('tStats');box.textContent='';
   st.forEach(({s,i,c})=>{const t=(c[1]+c[2]+c[3])||1,row=el('div','srow');row.appendChild(el('div',null,AR(i+1)+'. '+s.title));
     const k=el('div','stack');[[3,'var(--okb)'],[2,'var(--hintb)'],[1,'var(--badb)']].forEach(([v,col])=>{const x=el('span');x.style.width=(c[v]/t*100)+'%';x.style.background=col;k.appendChild(x)});
     row.appendChild(k);row.appendChild(el('div',null,'🟢'+AR(c[3])+' 🟡'+AR(c[2])+' 🔴'+AR(c[1])));box.appendChild(row)});
-  const tb=$('tTbl');tb.textContent='';const hr=el('tr');['الطالبة','الشعبة','م'].concat(TS.map((s,i)=>AR(i+1))).forEach(h=>hr.appendChild(el('th',null,h)));tb.appendChild(hr);
-  rows.slice().sort((a,b)=>(a.group+a.name).localeCompare(b.group+b.name,'ar')).forEach(r=>{const tr=el('tr');tr.appendChild(el('td','n',r.name));tr.appendChild(el('td',null,r.section));tr.appendChild(el('td',null,AR(r.group)));
+  const tb=$('tTbl');tb.textContent='';const hr=el('tr');['الطالبة','الشعبة'].concat(TS.map((s,i)=>AR(i+1))).forEach(h=>hr.appendChild(el('th',null,h)));tb.appendChild(hr);
+  rows.slice().sort((a,b)=>(a.section+a.name).localeCompare(b.section+b.name,'ar')).forEach(r=>{const tr=el('tr');tr.appendChild(el('td','n',r.name));tr.appendChild(el('td',null,r.section));
     TS.forEach(s=>{const v=r.ratings[s.n];const td=el('td',v?'l'+v:'',v?EM[v]:'—');tr.appendChild(td)});if(r.note)tr.title=r.note;tb.appendChild(tr)});
 }
 
