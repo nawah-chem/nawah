@@ -191,6 +191,9 @@ td.n{text-align:center}
 #report .bar{height:14px;background:#eee;border-radius:7px;overflow:hidden}#report .bar i{display:block;height:100%;background:#3DF2E0}
 #report .sig{display:flex;justify-content:space-between;margin-top:26px;font-weight:800}
 #report .tools{display:flex;gap:10px;margin-bottom:12px}
+#report .note{background:#FFF3E8;border:2px dashed #FF7A35;border-radius:12px;padding:8px 12px;margin:10px 0;font-size:16px}
+#report ul{margin:4px 0;padding-inline-start:22px}#report ul.in{padding-inline-start:44px}#report p{margin:4px 0}#report .muted{color:#555;font-size:15px}
+#report h2{break-after:avoid}#report .kp,#report tr{break-inside:avoid}
 @media print{html,body{background:#fff!important;margin:0!important;padding:0!important}body>*:not(#report){display:none!important}#report{display:block!important;padding:0;max-width:100%;width:100%}#report .tools{display:none}@page{size:A4;margin:14mm}}
 </style>
 <script src="config.js?v=2"></script>
@@ -218,26 +221,81 @@ function draw(){
 }
 $('f').onsubmit=e=>{e.preventDefault();pass=$('pass').value;load()};
 $('code').onchange=load;$('reload').onclick=load;
-function buildReport(){
-  const v=rows,n=v.length,avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0;
+async function post(action,data){return (await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,pass,...data})})).json()}
+async function buildReport(){
+  const btn=$('rep');btn.disabled=true;btn.textContent='جارٍ إعداد التقرير…';
+  let SA=null,LS=null;
+  try{const r=await post('tqAll',{});if(r.ok)SA=r}catch(e){}
+  try{const r=await post('tqLessons',{});if(r.ok)LS=r.rows}catch(e){}
+  btn.disabled=false;btn.textContent='📄 تقرير للطباعة';
+  const v=rows,n=v.length,avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0,A=x=>String(x).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
   const act=v.filter(x=>x.away<7&&x.attempts).length,pts=avg(v.map(x=>x.points||0));
   const L=[['s1','الضوء وطاقة الكم'],['s2','نظرية الكم والذرة'],['s3','التوزيع الإلكتروني']];
-  const T=v.filter(x=>x.t1>=0),F=v.filter(x=>x.f1>=0);
+  const T=v.filter(x=>x.t1>=0),F=v.filter(x=>x.f1>=0),early=F.length;
   const sec=$('code').value||'كل الشعب',d=new Date().toLocaleDateString('ar-SA',{year:'numeric',month:'long',day:'numeric'});
-  const lessonRows=L.map(([k,t])=>{const s=v.map(x=>x.best[k]).filter(x=>x!=null&&x>=0),p=s.length?Math.round(avg(s)*10):0;return `<tr><td>${t}</td><td>${s.length}</td><td>${s.length?p+'٪':'—'}</td><td><div class="bar"><i style="width:${p}%"></i></div></td></tr>`}).join('');
+  // التقويم الذاتي
+  let saRows='',needs='',saN=0;
+  if(SA&&SA.rows.length){
+    const R=SA.rows.filter(r=>!$('code').value||r.section===$('code').value);saN=R.length;
+    const st=SA.skills.map((s,i)=>{const c={1:0,2:0,3:0};R.forEach(r=>{const x=r.ratings[s.n];if(x)c[x]++});const t=c[1]+c[2]+c[3]||1;return{i:i+1,t:s.title,g:Math.round(c[3]/t*100),y:Math.round(c[2]/t*100),r:Math.round(c[1]/t*100),need:Math.round((c[1]+c[2])/t*100)}}).sort((a,b)=>b.need-a.need);
+    saRows=st.map(s=>`<tr><td style="text-align:start">${A(s.i)}. ${esc(s.t)}</td><td>${A(s.g)}٪</td><td>${A(s.y)}٪</td><td>${A(s.r)}٪</td></tr>`).join('');
+    needs=st.slice(0,5).map(s=>`<li>${esc(s.t)}: ${A(s.need)}٪ من الطالبات يحتجن إلى مراجعة أو دعم.</li>`).join('');
+  }
+  const LM={};(LS||[]).forEach(x=>LM[x.lesson]=x);
+  const lessonRows=L.map(([k,t])=>{const x=LM[k],cnt=v.filter(s=>s.best[k]!=null&&s.best[k]>=0).length;
+    return `<tr><td>${t}</td><td>${A(x?x.students:cnt)}</td><td>${x?A(x.sessions):'—'}</td><td>${x?A(x.firstSession)+'٪':'—'}</td><td>${x?A(x.firstTry)+'٪':'—'}</td></tr>`}).join('');
   const r=$('report');
   r.innerHTML=`<div class="tools"><button class="btn" id="pr">🖨️ طباعة / حفظ PDF</button><button class="btn ghost" id="cl">رجوع</button></div>
   <div class="hd"><div>المملكة العربية السعودية<br>وزارة التعليم<br>إدارة تعليم جازان<br>الثانوية الخامسة بجازان</div><div style="text-align:left">منصة «نواة»<br>${d}</div></div>
-  <h1>تقرير تدريب التحصيلي – كيمياء ٢</h1><div class="sub">الوحدة الأولى: الإلكترونات في الذرات · ${esc(sec)}</div>
-  <div class="kp"><div><b>${n}</b>طالبة مسجّلة</div><div><b>${act}</b>متدربة خلال ٧ أيام</div><div><b>${pts}</b>متوسط النقاط</div><div><b>${T.filter(x=>x.t1>=90).length}</b>أتقنّ الوحدة (٩٠٪+)</div></div>
-  <h2>التدريب على الدروس</h2><table><tr><th>الدرس</th><th>عدد المتدربات</th><th>متوسط أعلى درجة</th><th></th></tr>${lessonRows}</table>
-  <h2>تقييم نهاية الوحدة (البعدي)</h2><table><tr><th>أدّت التقييم</th><th>متوسط أول محاولة</th><th>متوسط أعلى درجة</th><th>متوسط عدد المحاولات</th></tr>
-  <tr><td>${T.length}</td><td>${F.length?avg(F.map(x=>x.f1))+'٪':'—'}</td><td>${T.length?avg(T.map(x=>x.t1))+'٪':'—'}</td><td>${F.length?(F.reduce((s,x)=>s+(x.n1||0),0)/F.length).toFixed(1):'—'}</td></tr></table>
-  <p style="font-size:15px;color:#555">أول محاولة تقيس الاستفادة الفعلية بعد التدريب، وأعلى درجة تُظهر أثر التدريب المتكرر. التقييم محدود بثلاث محاولات كل ٢٤ ساعة.</p>
+  <h1>تقرير الخطة العلاجية وتدريب التحصيلي – كيمياء ٢</h1>
+  <div class="sub">الثاني الثانوي – المسار العام · ${esc(sec)} · معلمة المادة: يسرى حكمي</div>
+  <div class="note">📌 بدأ تنفيذ الخطة في ديسمبر ٢٠٢٦، والأرقام الواردة <b>أولية</b>، وتُحدَّث تلقائيًا من منصة «نواة» مع تقدّم العمل.</div>
+
+  <h2>أولًا: الهدف</h2>
+  <p>رفع مستوى الطالبات في مهارات منهج كيمياء ٢ وسد الفجوات الناتجة عن فترة التعليم عن بُعد، والاستعداد للاختبارات النهائية واختبار التحصيلي، من خلال خطة علاجية مستمرة ومرنة قائمة على المهارة، تجمع بين التدريب داخل الصف والتطبيق على منصة «نواة»، مع التحقق الصادق من الإتقان.</p>
+
+  <h2>ثانيًا: تحليل الاحتياج</h2>
+  <ul><li>عودة الدراسة الحضورية بعد فترة تعليم عن بُعد تراجع فيها انتظام بعض الطالبات.</li>
+  <li>التقويم الذاتي للمهارات${saN?` (عدد الاستجابات: ${A(saN)})`:''}، وأبرز ما أظهره من احتياج:</li></ul>
+  ${needs?`<ul class="in">${needs}</ul>`:'<p class="muted">تظهر هنا أبرز الاحتياجات بعد وصول استجابات التقويم الذاتي.</p>'}
+
+  <h2>ثالثًا: المهارات المستهدفة</h2>
+  <p>حُددت <b>١٥ مهارة</b> هي الأعلى أهمية في منهج كيمياء ٢ ومرجع التحصيلي، موزعة على فصول الكتاب السبعة: الإلكترونات في الذرات، والجدول الدوري، والمركبات الأيونية، والروابط التساهمية، والحسابات الكيميائية، وحالات المادة، والغازات (تُقاس عند الانتهاء من تدريسها).</p>
+
+  <h2>رابعًا: أدوات القياس</h2>
+  <table><tr><th>الأداة</th><th>الوصف</th></tr>
+  <tr><td>التقويم الذاتي</td><td style="text-align:start">سلم تقدير لفظي ثلاثي لكل مهارة (متمكنة منها · أحتاج إلى مراجعة · أحتاج إلى دعم إضافي)، يسبقه تذكير بالمهارة، على منصة «نواة».</td></tr>
+  <tr><td>الاختبار القبلي</td><td style="text-align:start">١٠ أسئلة بنمط التحصيلي لكل مهارة (مفاهيم، وحسابات مباشرة، وأسئلة من خطوتين)، يُطبَّق ورقيًا داخل الصف.</td></tr>
+  <tr><td>الاختبار البعدي</td><td style="text-align:start">تقييم نهاية الوحدة على «نواة» (٢٠ سؤالًا من أسئلة التحصيلي، ٢٥ دقيقة)، مقفل حتى انتهاء التدريب، بحد ٣ محاولات كل ٢٤ ساعة، وتُعتمد <b>أول محاولة</b> درجةً بعدية.</td></tr></table>
+
+  <h2>خامسًا: نتائج التقويم الذاتي</h2>
+  ${saRows?`<table><tr><th style="width:52%">المهارة (الأكثر احتياجًا أولًا)</th><th>متمكنة</th><th>مراجعة</th><th>دعم إضافي</th></tr>${saRows}</table>`:'<p class="muted">لم تصل استجابات بعد.</p>'}
+
+  <h2>سادسًا: المجموعات التعاونية والتحقق من الإتقان</h2>
+  <ul><li><b>٩ مجموعات تعاونية</b>، في كل مجموعة ثلاثة مستويات: متقدمة (قائدة المجموعة)، ومتوسطة، وأقل.</li>
+  <li><b>تسلسل التحقق:</b> المعلمة تتحقق من القائدة ← القائدة تتحقق من المتوسطة ← المتوسطة تساعد الأقل، والمعلمة تتحقق بنفسها من الأقل.</li>
+  <li><b>مؤشر نجاح المجموعة:</b> إتقان الطالبة الأقل مستوى فيها، فتحرص المجموعة كلها على دعمها.</li>
+  <li><b>التوثيق:</b> سجل لكل مجموعة يُرصد فيه إتقان كل مهارة مع اسم من تحقق.</li></ul>
+
+  <h2>سابعًا: التدريب على منصة «نواة»</h2>
+  <div class="kp"><div><b>${A(n)}</b>طالبة مسجّلة</div><div><b>${A(act)}</b>متدربة خلال ٧ أيام</div><div><b>${A(pts)}</b>متوسط النقاط</div><div><b>${A(T.filter(x=>x.t1>=90).length)}</b>أتقنّ الوحدة (٩٠٪+)</div></div>
+  <table><tr><th>الدرس</th><th>المتدربات</th><th>جلسات التدريب</th><th>الصحيح من أول مرة (الجلسة الأولى)</th><th>الصحيح من أول مرة (كل الجلسات)</th></tr>${lessonRows}</table>
+  <p class="muted">«الصحيح من أول مرة» يقيس الفهم الفعلي، لأن التدريب يسمح بإعادة السؤال مع التلميح حتى الوصول للإجابة.</p>
+
+  <h2>ثامنًا: التقييم البعدي</h2>
+  <p>التقييم مقفل حاليًا حتى انتهاء التدريب. ${early?`أدّت <b>${A(early)}</b> طالبات التقييم قبل إقفاله بمتوسط أول محاولة <b>${A(avg(F.map(x=>x.f1)))}٪</b>، فصُنِّفن متقدمات ويُستفاد منهن قائداتٍ للمجموعات، ويُقاس أثر التدريب على بقية الطالبات.`:''}</p>
+
+  <h2>تاسعًا: الخطوات القادمة</h2>
+  <ul><li>تطبيق الاختبار القبلي للمهارات ذات الأولوية داخل الصف.</li>
+  <li>علاج المهارات الأكثر احتياجًا عبر المجموعات التعاونية والتدريب على «نواة».</li>
+  <li>فتح التقييم البعدي بعد انتهاء التدريب، ومقارنة القبلي بأول محاولة في البعدي لقياس الأثر.</li>
+  <li>تحديث هذا التقرير بالأرقام النهائية.</li></ul>
+
   <div class="sig"><span>معلمة المادة: يسرى حكمي</span><span>مديرة المدرسة: د. عزيزة بكري</span></div>`;
-  $('main')?.setAttribute('hidden','');document.querySelector('main').hidden=true;r.hidden=false;window.scrollTo(0,0);
+  document.querySelector('main').hidden=true;r.hidden=false;window.scrollTo(0,0);
   $('pr').onclick=()=>window.print();$('cl').onclick=()=>{r.hidden=true;document.querySelector('main').hidden=false};
 }
+
 $('rep').onclick=buildReport;
 document.querySelector('thead').onclick=e=>{const k=e.target.dataset.s;if(!k)return;dir=sortK===k?-dir:-1;sortK=k;draw()};
 }
