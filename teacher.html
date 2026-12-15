@@ -161,7 +161,7 @@ td.n{text-align:center}
 </div>
 <div id="dash" hidden>
   <div class="card">
-    <div class="row"><label>الشعبة <select class="fld" id="code"><option value="">الكل</option><option value="عام">عام (بدون رمز)</option></select></label><button class="btn" id="reload" type="button">تحديث</button></div>
+    <div class="row"><label>الشعبة <select class="fld" id="code"><option value="">الكل</option><option value="عام">عام (بدون رمز)</option></select></label><button class="btn" id="reload" type="button">تحديث</button><button class="btn" id="rep" type="button" style="background:#FF7A35">📄 تقرير للطباعة</button></div>
     <div class="kp" style="margin-top:14px">
       <div class="k"><b id="kN"></b><span>طالبة مسجّلة</span></div>
       <div class="k"><b id="kA"></b><span>تدربت هذا الأسبوع</span></div>
@@ -173,6 +173,26 @@ td.n{text-align:center}
   <p class="muted" style="color:var(--soft);font-size:14px">درجات الدروس: أعلى درجة من 10. تقييم الوحدة: أعلى نسبة. الأحمر = لم تتدرب منذ 7 أيام أو أكثر، ويصلك بريد بأسمائهن تلقائيًا.</p>
 </div>
 </main>
+<div id="report" hidden></div>
+<style>
+#report{direction:rtl;font-family:'Tajawal','Cairo',sans-serif;color:#17324D;background:#fff;font-size:17px;line-height:1.7;padding:16px;max-width:820px;margin:0 auto}
+#report .hd{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:4px solid #3DF2E0;padding-bottom:10px}
+#report .hd div{font-weight:800;font-size:15px;line-height:1.6}
+#report h1{font-family:'Cairo',sans-serif;font-size:28px;margin:14px 0 2px;text-align:center}
+#report .sub{text-align:center;color:#555;margin-bottom:14px}
+#report .kp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+#report .kp div{border:2px solid #17324D;border-radius:14px;padding:8px;text-align:center}
+#report .kp b{display:block;font-family:'Cairo',sans-serif;font-size:30px;color:#FF7A35}
+#report h2{font-family:'Cairo',sans-serif;font-size:21px;margin:16px 0 6px;border-inline-start:6px solid #FF7A35;padding-inline-start:8px}
+#report,#report *{box-sizing:border-box}
+#report table{width:100%;min-width:0!important;border-collapse:collapse;font-size:16px;table-layout:fixed}
+#report th,#report td{border:1px solid #9aa;padding:6px;text-align:center;white-space:normal!important;overflow-wrap:anywhere;position:static!important}
+#report th{background:#17324D;color:#fff}
+#report .bar{height:14px;background:#eee;border-radius:7px;overflow:hidden}#report .bar i{display:block;height:100%;background:#3DF2E0}
+#report .sig{display:flex;justify-content:space-between;margin-top:26px;font-weight:800}
+#report .tools{display:flex;gap:10px;margin-bottom:12px}
+@media print{html,body{background:#fff!important;margin:0!important;padding:0!important}body>*:not(#report){display:none!important}#report{display:block!important;padding:0;max-width:100%;width:100%}#report .tools{display:none}@page{size:A4;margin:14mm}}
+</style>
 <script src="config.js?v=2"></script>
 <script>
 {
@@ -198,6 +218,27 @@ function draw(){
 }
 $('f').onsubmit=e=>{e.preventDefault();pass=$('pass').value;load()};
 $('code').onchange=load;$('reload').onclick=load;
+function buildReport(){
+  const v=rows,n=v.length,avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0;
+  const act=v.filter(x=>x.away<7&&x.attempts).length,pts=avg(v.map(x=>x.points||0));
+  const L=[['s1','الضوء وطاقة الكم'],['s2','نظرية الكم والذرة'],['s3','التوزيع الإلكتروني']];
+  const T=v.filter(x=>x.t1>=0),F=v.filter(x=>x.f1>=0);
+  const sec=$('code').value||'كل الشعب',d=new Date().toLocaleDateString('ar-SA',{year:'numeric',month:'long',day:'numeric'});
+  const lessonRows=L.map(([k,t])=>{const s=v.map(x=>x.best[k]).filter(x=>x!=null&&x>=0),p=s.length?Math.round(avg(s)*10):0;return `<tr><td>${t}</td><td>${s.length}</td><td>${s.length?p+'٪':'—'}</td><td><div class="bar"><i style="width:${p}%"></i></div></td></tr>`}).join('');
+  const r=$('report');
+  r.innerHTML=`<div class="tools"><button class="btn" id="pr">🖨️ طباعة / حفظ PDF</button><button class="btn ghost" id="cl">رجوع</button></div>
+  <div class="hd"><div>المملكة العربية السعودية<br>وزارة التعليم<br>إدارة تعليم جازان<br>الثانوية الخامسة بجازان</div><div style="text-align:left">منصة «نواة»<br>${d}</div></div>
+  <h1>تقرير تدريب التحصيلي – كيمياء ٢</h1><div class="sub">الوحدة الأولى: الإلكترونات في الذرات · ${esc(sec)}</div>
+  <div class="kp"><div><b>${n}</b>طالبة مسجّلة</div><div><b>${act}</b>متدربة خلال ٧ أيام</div><div><b>${pts}</b>متوسط النقاط</div><div><b>${T.filter(x=>x.t1>=90).length}</b>أتقنّ الوحدة (٩٠٪+)</div></div>
+  <h2>التدريب على الدروس</h2><table><tr><th>الدرس</th><th>عدد المتدربات</th><th>متوسط أعلى درجة</th><th></th></tr>${lessonRows}</table>
+  <h2>تقييم نهاية الوحدة (البعدي)</h2><table><tr><th>أدّت التقييم</th><th>متوسط أول محاولة</th><th>متوسط أعلى درجة</th><th>متوسط عدد المحاولات</th></tr>
+  <tr><td>${T.length}</td><td>${F.length?avg(F.map(x=>x.f1))+'٪':'—'}</td><td>${T.length?avg(T.map(x=>x.t1))+'٪':'—'}</td><td>${F.length?(F.reduce((s,x)=>s+(x.n1||0),0)/F.length).toFixed(1):'—'}</td></tr></table>
+  <p style="font-size:15px;color:#555">أول محاولة تقيس الاستفادة الفعلية بعد التدريب، وأعلى درجة تُظهر أثر التدريب المتكرر. التقييم محدود بثلاث محاولات كل ٢٤ ساعة.</p>
+  <div class="sig"><span>معلمة المادة: يسرى حكمي</span><span>مديرة المدرسة: د. عزيزة بكري</span></div>`;
+  $('main')?.setAttribute('hidden','');document.querySelector('main').hidden=true;r.hidden=false;window.scrollTo(0,0);
+  $('pr').onclick=()=>window.print();$('cl').onclick=()=>{r.hidden=true;document.querySelector('main').hidden=false};
+}
+$('rep').onclick=buildReport;
 document.querySelector('thead').onclick=e=>{const k=e.target.dataset.s;if(!k)return;dir=sortK===k?-dir:-1;sortK=k;draw()};
 }
 </script>
