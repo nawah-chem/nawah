@@ -407,7 +407,7 @@ async function gatedTest(btn){
       const now=Date.now(),rec=(r.times||[]).filter(t=>now-t<WAIT_MS).sort((a,b)=>a-b);
       if(rec.length>=MAX_TRIES){
         const until=rec[rec.length-MAX_TRIES]+WAIT_MS,h=Math.ceil((until-now)/3600000);
-        show('vStart');$('best').textContent='';
+        show('vStart');btn.textContent='🔒 مقفل مؤقتًا';$('best').textContent='';
         $('best').innerHTML=`<b style="color:var(--badb)">🔒 استخدمتِ محاولاتكِ الثلاث لهذا اليوم.</b><br>تنفتح المحاولات بعد ${h} ساعة تقريبًا. راجعي أخطاءكِ ودروس الوحدة، وارجعي أقوى 💪`;
         return;
       }
