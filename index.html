@@ -387,8 +387,8 @@ function intro(ui,l){
   cur={u,les,isT,key:isT?'test'+u.id:les.k};
   setHead(isT?`تقييم الوحدة ${u.id}`:les.name,isT?'20 سؤالًا · 25 دقيقة':`تدريب · ${N} أسئلة`);
   $('sTitle').textContent=isT?'تقييم نهاية الوحدة':'جاهزة يا بطلة؟';
-  const r=isT?['20 سؤالًا من دروس الوحدة، تتغير في كل محاولة.','الوقت 25 دقيقة، وينتهي التقييم تلقائيًا عند انتهائه.','لكِ 3 محاولات في اليوم، وبعدها تنفتح المحاولات بعد 24 ساعة.','اختاري إجابة واحدة لكل سؤال، والنتيجة تظهر في النهاية.','بعد النتيجة تعود لكِ الأسئلة التي أخطأتِ فيها لتراجعيها مع التلميح.','كل محاولة: 50 نقطة + 5 لكل إجابة صحيحة، و25 إضافية إذا تفوّقتِ على نتيجتك السابقة.','90% فأكثر = إتقان الوحدة وشهادة إتقان من معلمتك.']
-    :['سؤال واحد في كل مرة، والوقت مفتوح.','إذا أخطأتِ: حاولي مرة أخرى، وبعد الخطأ الثاني يظهر لكِ تلميح.','10 نقاط لكل سؤال، و5 نقاط إضافية إذا أصبتِ من أول مرة.','20 نقطة إضافية عن كل يوم تدريب متتالٍ.'];
+  const r=isT?['20 سؤالًا من دروس الوحدة، تتغير في كل محاولة.','الوقت 25 دقيقة، وينتهي التقييم تلقائيًا عند انتهائه.','لكِ 3 محاولات في اليوم، وبعدها تنفتح المحاولات بعد 24 ساعة.','اختاري إجابة واحدة لكل سؤال، والنتيجة تظهر في النهاية.','بعد النتيجة تعود لكِ الأسئلة التي أخطأتِ فيها لتراجعيها مع التلميح.','النقاط في أول محاولة: 50 نقطة + 5 لكل إجابة صحيحة.','في المحاولات التالية تُحسب النقاط على التحسّن فقط: 5 نقاط لكل إجابة صحيحة تزيد على أعلى نتيجة لكِ، و30 نقطة عند وصولك للإتقان (90%) أول مرة.','90% فأكثر = إتقان الوحدة وشهادة إتقان من معلمتك.']
+    :['سؤال واحد في كل مرة، والوقت مفتوح.','إذا أخطأتِ: حاولي مرة أخرى، وبعد الخطأ الثاني يظهر لكِ تلميح.','في أول تدريب على الدرس: 10 نقاط لكل سؤال، و5 إضافية إذا أصبتِ من أول مرة.','عند إعادة التدريب تُحسب النقاط على التحسّن فقط: 15 نقطة لكل إجابة من أول مرة تزيد على أعلى درجة لكِ، و30 نقطة عند إتقان الدرس (9 من 10) أول مرة.','التدريب مفتوح دائمًا للتعلّم، حتى لو لم يضف نقاطًا.','20 نقطة إضافية عن كل يوم تدريب متتالٍ.'];
   $('sRules').innerHTML=r.map(x=>`<li>${x}</li>`).join('');
   const b=LOC.best[cur.key],t=LOC.tries[cur.key]||0;
   $('best').textContent=t?(isT?`أعلى نسبة لكِ: ${b}%`:`أعلى درجة لكِ: ${b} من ${N}`)+` · عدد المحاولات: ${t}`:'';
@@ -419,7 +419,7 @@ async function gatedTest(btn){
 }
 $('go').onclick=()=>cur.isT?gatedTest($('go')):startPractice(cur.les.q);
 
-function startPractice(list,rv=false){mode=rv?'review':'practice';set=shuf(list).slice(0,rv?list.length:N).map(q=>({...q,ord:shuf([0,1,2,3])}));i=0;pts=0;first=0;missed=[];$('bar').hidden=false;show('vQ');render()}
+function startPractice(list,rv=false){mode=rv?'review':'practice';cur.prevBest=LOC.best[cur.key];cur.firstTry=!rv&&!(LOC.tries[cur.key]>0);set=shuf(list).slice(0,rv?list.length:N).map(q=>({...q,ord:shuf([0,1,2,3])}));i=0;pts=0;first=0;missed=[];$('bar').hidden=false;show('vQ');render()}
 function startTest(){
   mode='test';const seen=new Set(LOC.seen[cur.key]||[]);
   set=shuf(cur.u.lessons.flatMap((l,n)=>{const a=shuf(l.q);const k=Math.round(20*l.q.length/cur.u.lessons.reduce((s,x)=>s+x.q.length,0));return [...a.filter(q=>!seen.has(q.q)),...a.filter(q=>seen.has(q.q))].slice(0,cur.u.lessons.length===3?PICK[n]:k).map(q=>({...q,sec:n}))})).map(q=>({...q,ord:shuf([0,1,2,3])}));
@@ -443,7 +443,7 @@ $('opts').addEventListener('click',e=>{
   if(mode==='test'){for(const x of $('opts').children)x.classList.remove('sel');b.classList.add('sel');ans[i]=o;$('next').disabled=false;return}
   if(o===q.a){
     b.classList.add('ok');for(const x of $('opts').children)x.disabled=true;
-    let g='';if(mode==='practice'){const gain=10+(wrong===0?5:0);pts+=gain;g=` (+${gain})`}
+    let g='';if(mode==='practice'&&cur.firstTry){const gain=10+(wrong===0?5:0);pts+=gain;g=` (+${gain})`}
     if(wrong===0)first++;else missed.push(q);
     $('fb').innerHTML=`<div class="msg good"><b>${wrong===0?'أحسنتِ! إجابة صحيحة من أول مرة':'أحسنتِ، وصلتِ للإجابة الصحيحة'}${g}</b>${esc(q.f)}</div>`;
     $('next').hidden=false;$('next').disabled=false;$('next').focus();
@@ -468,7 +468,7 @@ async function record(kind,score,total,points){
 function result(o){
   $('barI').style.width='100%';
   $('rScore').textContent=o.score;$('rMsg').textContent=o.msg;
-  $('gain').parentElement.hidden=!o.gain;$('gain').textContent='+'+o.gain+' نقطة';$('gainWhy').textContent=o.why||'';
+  $('gain').parentElement.hidden=!o.gain&&!o.why;$('gain').textContent=o.gain?'+'+o.gain+' نقطة':'التدريب مكسب';$('gainWhy').textContent=o.why||'';
   $('rA').textContent=o.a;$('rAl').textContent=o.al;$('rBest').textContent=o.best;$('rBl').textContent=o.bl;$('rTries').textContent=o.tries;
   $('arc').style.strokeDashoffset=314-314*o.ratio;
   $('secs').innerHTML=o.secs||'';$('redo').hidden=!o.redo;$('again').hidden=!o.again;$('again').textContent=o.again||'';
@@ -477,13 +477,20 @@ function result(o){
   setHead($('hTitle').textContent,o.head);show('vR');
 }
 async function finishPractice(){
+  let why='';
+  if(mode==='practice'){
+    const pb=cur.prevBest??-1,mastB=(first>=9&&pb<9)?30:0;
+    if(cur.firstTry){why='10 لكل سؤال + 5 لكل إجابة من أول مرة'}
+    else{const imp=Math.max(0,first-Math.max(pb,0));pts=imp*15;why=imp?`15 لكل إجابة زادت على أعلى درجة لكِ (+${imp})`:'لا نقاط هذه المرة لأن النتيجة لم تتجاوز أعلى درجة لكِ، والتدريب نفسه هو المكسب'}
+    if(mastB){pts+=mastB;why+=' + 30 لإتقان الدرس أول مرة'}
+  }
   let r={bonus:0};if(mode==='practice')r=await record('practice',first,set.length,pts);
   const k=cur.key;
   result({score:`${first} / ${set.length}`,ratio:first/set.length,
     msg:mode==='review'?'أنهيتِ مراجعة أخطائك':first>=9?'ممتازة! أتقنتِ الدرس':first>=7?'رائع، اقتربتِ من الإتقان':'بداية جميلة، والتدريب يصنع الفرق',
-    gain:mode==='practice'?pts+(r.bonus||0):0,why:'10 لكل سؤال + 5 لكل إجابة من أول مرة'+(r.bonus?' + 20 ليوم تدريب متتالٍ':''),
+    gain:mode==='practice'?pts+(r.bonus||0):0,why:why+(r.bonus?' + 20 ليوم تدريب متتالٍ':''),
     a:pts,al:'نقطة',best:cur.isT?(LOC.best[k]??'-')+'%':(LOC.best[k]??'-'),bl:cur.isT?'أعلى نسبة':'أعلى درجة',tries:LOC.tries[k]||0,
-    redo:mode==='practice'&&missed.length,again:cur.isT?'أعيدي التقييم بأسئلة جديدة واكسبي نقاطًا أكثر':'تدرّبي مرة أخرى بأسئلة جديدة',
+    redo:mode==='practice'&&missed.length,again:'تدرّبي مرة أخرى بأسئلة جديدة',
     mast:mode==='practice'&&first>=9?['أتقنتِ هذا الدرس!','جاهزة لتقييم نهاية الوحدة']:null,
     rev:mode==='practice'&&missed.length?missed.map(q=>`<li>${esc(q.q)}<em>${esc(q.o[q.a])}</em></li>`).join(''):'',head:mode==='review'?'انتهت المراجعة':'انتهى التدريب'});
 }
@@ -491,15 +498,15 @@ async function finishTest(){
   clearInterval(tick);if(mode!=='test')return;mode='done';
   let ok=0;const per=cur.u.lessons.map(()=>[0,0]);missed=[];
   set.forEach((q,k)=>{per[q.sec][1]++;if(ans[k]===q.a){ok++;per[q.sec][0]++}else missed.push(q)});
-  const pct=Math.round(ok/set.length*100),k=cur.key,prev=LOC.best[k],perQ=ok*5,up=(prev!=null&&prev>=0&&pct>prev)?25:0,gain=50+perQ+up;
+  const pct=Math.round(ok/set.length*100),k=cur.key,prev=LOC.best[k],firstT=!(LOC.tries[k]>0),prevOk=(prev!=null&&prev>=0)?Math.round(prev*set.length/100):0,imp=Math.max(0,ok-prevOk),perQ=firstT?ok*5:imp*5,mastB=(pct>=90&&(prev??-1)<90)?30:0,gain=(firstT?50:0)+perQ+mastB;
   const all=new Set([...(LOC.seen[k]||[]),...set.map(q=>q.q)]),tot=cur.u.lessons.reduce((s,x)=>s+x.q.length,0);LOC.seen[k]=all.size>=tot?set.map(q=>q.q):[...all];
   const r=await record('test',ok,set.length,gain);
   result({score:`${ok} / ${set.length}`,ratio:ok/set.length,
     msg:pct>=90?'أتقنتِ الوحدة!':pct>=70?'نتيجة جميلة، راجعي أخطاءك لتصلي للإتقان':'كل محاولة تقرّبك، راجعي أخطاءك وعيدي التقييم',
-    gain:gain+(r.bonus||0),why:`50 لإكمال التقييم + ${perQ} للإجابات الصحيحة`+(up?' + 25 لأنكِ تفوّقتِ على نتيجتك السابقة':'')+(r.bonus?' + 20 ليوم تدريب متتالٍ':''),
+    gain:gain+(r.bonus||0),why:(firstT?`50 لإكمال التقييم + ${perQ} للإجابات الصحيحة`:imp?`${perQ} لأنكِ زدتِ ${imp} إجابة على أعلى نتيجة لكِ`:'لا نقاط هذه المرة لأن النتيجة لم تتجاوز أعلى نتيجة لكِ')+(mastB?' + 30 لإتقان الوحدة أول مرة':'')+(r.bonus?' + 20 ليوم تدريب متتالٍ':''),
     a:pct+'%',al:'النسبة',best:LOC.best[k]+'%',bl:'أعلى نسبة',tries:LOC.tries[k],
     secs:cur.u.lessons.map((l,n)=>`<li><span>${esc(l.name)}</span><b>${per[n][0]} من ${per[n][1]}</b></li>`).join(''),
-    redo:missed.length,again:'أعيدي التقييم بأسئلة جديدة واكسبي نقاطًا أكثر',
+    redo:missed.length,again:'أعيدي التقييم بأسئلة جديدة وتفوّقي على نتيجتك',
     mast:pct>=90?['أتقنتِ الوحدة!','شهادة إتقان الوحدة تنتظرك في صفحة «المتصدرات».']:null,head:'انتهى التقييم'});
 }
 $('redo').onclick=()=>startPractice(missed,true);
