@@ -613,9 +613,12 @@ $('hideMe').onchange=async e=>{U.hide=e.target.checked;ls.set('nawah-user',U);tr
 function certs(b){
   const list=[];
   UNITS.forEach(u=>list.push({t:`إتقان الوحدة ${u.id}`,d:`90% فأكثر في تقييم «${u.name}»`,got:(LOC.best['test'+u.id]??-1)>=90,body:`لإتقانها وحدة «${u.name}» بنسبة ${LOC.best['test'+u.id]}% في تقييم نهاية الوحدة`}));
-  const wk=b&&b.w[0]&&b.w[0].id===U.id,mo=b&&b.m.slice(0,3).findIndex(r=>r.id===U.id);
-  list.push({t:'نجمة الأسبوع',d:'الأولى في لوحة المتصدرات هذا الأسبوع',got:!!wk,body:'لحصولها على المركز الأول في نشاط التدريب هذا الأسبوع'});
-  list.push({t:'من المتميزات الثلاث',d:'من أول ثلاث طالبات هذا الشهر',got:mo>=0&&mo!=null,body:`لحصولها على المركز ${['الأول','الثاني','الثالث'][mo]||''} في نشاط التدريب هذا الشهر`});
+  // شروط الشهادات: المركز وحده لا يكفي، لازم حد أدنى من النقاط وعدد كافٍ من المتنافسات
+  const WK_MIN=300,WK_N=3,MO_MIN=1000,MO_N=5;
+  const wk=!!(b&&b.w.length>=WK_N&&b.w[0].id===U.id&&b.w[0].pts>=WK_MIN);
+  let mo=b?b.m.slice(0,3).findIndex(r=>r.id===U.id):-1;if(mo<0||!b||b.m.length<MO_N||b.m[mo].pts<MO_MIN)mo=-1;
+  list.push({t:'نجمة الأسبوع',d:'الأولى هذا الأسبوع بـ 300 نقطة فأكثر',got:wk,body:'لحصولها على المركز الأول في نشاط التدريب هذا الأسبوع'});
+  list.push({t:'من المتميزات الثلاث',d:'من أول ثلاث هذا الشهر بـ 1000 نقطة فأكثر',got:mo>=0,body:`لحصولها على المركز ${['الأول','الثاني','الثالث'][mo]||''} في نشاط التدريب هذا الشهر`});
   list.push({t:'المثابرة',d:'30 يومًا متتاليًا من التدريب',got:(LOC.streak||0)>=30,body:'لمثابرتها على التدريب 30 يومًا متتاليًا'});
   $('certs').innerHTML=list.map((c,n)=>`<div class="cert${c.got?' got':''}" ${c.got?`data-c="${n}" role="button" tabindex="0"`:''}><svg width="36" height="36" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="${c.got?'#FFC93C':'var(--line)'}"/><path d="M22 9l4 8.5 9 1.2-6.6 6.2 1.7 9L22 29.6 13.9 34l1.7-9L9 18.7l9-1.2z" fill="#FFF8E8"/></svg><div><b>${esc(c.t)}</b>${esc(c.got?'حصلتِ عليها! اضغطي لعرضها':c.d)}</div></div>`).join('');
   $('certs').onclick=e=>{const x=e.target.closest('[data-c]');if(x)openCert(list[+x.dataset.c])};
