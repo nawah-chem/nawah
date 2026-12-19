@@ -127,6 +127,10 @@ ul.rules li{margin:4px 0}
 .rev{margin:10px 0 0;padding:0;list-style:none}
 .rev li{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
 .rev li em{display:block;font-style:normal;color:var(--teal);font-weight:700}
+.rev li .rq{display:block;font-weight:700;margin-bottom:4px}
+.rev li .rmy{display:block;color:#C0392B;font-weight:700}
+.rev li.rok .rmy{color:#18A77B}
+.rev li .rf{display:block;margin-top:4px;color:var(--muted,#5b6b7b);font-size:14px}
 </style>
 <style>
 .timer{font-family:'Cairo',sans-serif}
@@ -284,7 +288,7 @@ label.f{display:block;margin-top:12px;font-weight:700;font-size:15px}
     <svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#FFC93C"/><path d="M22 9l4 8.5 9 1.2-6.6 6.2 1.7 9L22 29.6 13.9 34l1.7-9L9 18.7l9-1.2z" fill="#FFF8E8"/></svg>
     <div><b id="mastT"></b><div class="muted" id="mastS"></div></div>
   </div>
-  <div class="card" id="revCard" hidden><h2>أسئلة احتاجت محاولة ثانية</h2><ul class="rev" id="rev"></ul></div>
+  <div class="card" id="revCard" hidden><h2 id="revT">أسئلة احتاجت محاولة ثانية</h2><ul class="rev" id="rev"></ul></div>
 </section>
 
 <nav class="nav" id="nav" hidden><button data-v="home" class="on">الرئيسية</button><button data-v="board">المتصدرات</button><button data-v="me">حسابي</button></nav>
@@ -370,18 +374,31 @@ const TEST_LOCKED=true;
 const OPEN_UNITS=['1'];
 // الاختبار القبلي لكل وحدة: محاولة واحدة، دون تلميحات، ويُفتح التدريب بعده
 const PRE={'1':[
-{s:'العلاقة بين الطول الموجي والتردد',q:'محطة إذاعية تبث موجاتها بتردد 1.0×10⁸ Hz. ما الطول الموجي لهذه الموجات؟ (c = 3×10⁸ m/s)',o:['3 m','0.33 m','3×10¹⁶ m','30 m'],a:0},
-{s:'الطيف الكهرومغناطيسي',q:'أي ترتيب للإشعاعات الآتية تصاعدي (من الأقل إلى الأعلى) حسب طاقة الفوتون؟',o:['الراديو ← الضوء المرئي ← فوق البنفسجية ← الأشعة السينية','الأشعة السينية ← فوق البنفسجية ← الضوء المرئي ← الراديو','الضوء المرئي ← الراديو ← الأشعة السينية ← فوق البنفسجية','الراديو ← فوق البنفسجية ← الضوء المرئي ← الأشعة السينية'],a:0},
-{s:'طاقة الكم (E = hf)',q:'فوتون طاقته 3.978×10⁻¹⁹ J. ما تردده؟ (h = 6.63×10⁻³⁴ J.s)',o:['6.0×10¹⁴ Hz','2.64×10⁻⁵² Hz','1.67×10⁻¹⁵ Hz','6.0×10⁻¹⁴ Hz'],a:0},
-{s:'التأثير الكهروضوئي',q:'تردد العتبة لفلز 5.5×10¹⁴ Hz. سقط عليه ضوء تردده 4.0×10¹⁴ Hz بشدة عالية جدًا ولمدة طويلة. ماذا يحدث؟',o:['تنبعث إلكترونات كثيرة لأن شدة الضوء عالية','لا تنبعث إلكترونات لأن تردد الضوء أقل من تردد العتبة','تنبعث إلكترونات بعد مرور وقت كافٍ','تنبعث إلكترونات قليلة لأن التردد منخفض'],a:1},
-{s:'نموذج بور وطيف الانبعاث',q:'في ذرة الهيدروجين، أي انتقال للإلكترون يُطلق فوتونًا له أعلى طاقة؟',o:['من n = 2 إلى n = 1','من n = 3 إلى n = 2','من n = 4 إلى n = 1','من n = 1 إلى n = 4'],a:2},
-{s:'الطبيعة الموجية للجسيمات (دي برولي)',q:'إلكترون وبروتون يتحركان بالسرعة نفسها. أيهما طوله الموجي (حسب دي برولي) أكبر؟',o:['البروتون، لأن كتلته أكبر','الإلكترون، لأن كتلته أصغر','متساويان، لأن السرعة نفسها','لا طول موجي للجسيمات المتحركة'],a:1},
-{s:'المستويات الثانوية والمستويات الفرعية',q:'كم عدد المستويات الفرعية (المجالات) في المستوى الثانوي 3p، وما أقصى عدد من الإلكترونات يستوعبه؟',o:['1 و 2','3 و 6','5 و 10','3 و 3'],a:1},
-{s:'أوفباو وباولي وهوند',q:'وُزّعت إلكترونات 2p³ هكذا: إلكترونان في المجال الأول، وإلكترون في المجال الثاني، والمجال الثالث فارغ. ما الذي يخالفه هذا التوزيع؟',o:['مبدأ أوفباو','مبدأ باولي','قاعدة هوند','مبدأ هايزنبرج للشك'],a:2},
-{s:'التوزيع الإلكتروني وترميز الغاز النبيل',q:'ما التوزيع الإلكتروني لذرة الحديد Fe (العدد الذري 26) بترميز الغاز النبيل؟ (Ar = 18)',o:['[Ar] 4s² 3d⁶','[Ar] 3d⁸','[Ar] 4s² 4p⁶','[Kr] 4s² 3d⁶'],a:0},
-{s:'إلكترونات التكافؤ وتمثيل لويس',q:'عنصر توزيعه الإلكتروني [Ne] 3s² 3p⁵. كم عدد إلكترونات تكافئه، وكم نقطة تُرسم حول رمزه في التمثيل النقطي (لويس)؟',o:['5 و 5','7 و 7','17 و 7','2 و 2'],a:1}
+{s:'العلاقة بين الطول الموجي والتردد',q:'محطة إذاعية تبث موجاتها بتردد 1.0×10⁸ Hz. ما الطول الموجي لهذه الموجات؟ (c = 3×10⁸ m/s)',o:['3 m','0.33 m','3×10¹⁶ m','30 m'],a:0,f:'نقسم سرعة الضوء على التردد:§λ = c ÷ f = (3×10⁸) ÷ (1.0×10⁸) = 3 m'},
+{s:'الطيف الكهرومغناطيسي',q:'أي ترتيب للإشعاعات الآتية تصاعدي (من الأقل إلى الأعلى) حسب طاقة الفوتون؟',o:['الراديو ← الضوء المرئي ← فوق البنفسجية ← الأشعة السينية','الأشعة السينية ← فوق البنفسجية ← الضوء المرئي ← الراديو','الضوء المرئي ← الراديو ← الأشعة السينية ← فوق البنفسجية','الراديو ← فوق البنفسجية ← الضوء المرئي ← الأشعة السينية'],a:0,f:'كلما زاد التردد زادت طاقة الفوتون (E = hf)، فالراديو أقلها طاقة والأشعة السينية أعلاها.'},
+{s:'طاقة الكم (E = hf)',q:'فوتون طاقته 3.978×10⁻¹⁹ J. ما تردده؟ (h = 6.63×10⁻³⁴ J.s)',o:['6.0×10¹⁴ Hz','2.64×10⁻⁵² Hz','1.67×10⁻¹⁵ Hz','6.0×10⁻¹⁴ Hz'],a:0,f:'نقسم طاقة الفوتون على ثابت بلانك:§f = E ÷ h = (3.978×10⁻¹⁹) ÷ (6.63×10⁻³⁴) = 6.0×10¹⁴ Hz'},
+{s:'التأثير الكهروضوئي',q:'تردد العتبة لفلز 5.5×10¹⁴ Hz. سقط عليه ضوء تردده 4.0×10¹⁴ Hz بشدة عالية جدًا ولمدة طويلة. ماذا يحدث؟',o:['تنبعث إلكترونات كثيرة لأن شدة الضوء عالية','لا تنبعث إلكترونات لأن تردد الضوء أقل من تردد العتبة','تنبعث إلكترونات بعد مرور وقت كافٍ','تنبعث إلكترونات قليلة لأن التردد منخفض'],a:1,f:'لا تنبعث الإلكترونات إلا إذا كان تردد الضوء مساويًا لتردد العتبة أو أعلى منه، ولا تعوّض الشدة أو طول المدة نقص التردد.'},
+{s:'نموذج بور وطيف الانبعاث',q:'في ذرة الهيدروجين، أي انتقال للإلكترون يُطلق فوتونًا له أعلى طاقة؟',o:['من n = 2 إلى n = 1','من n = 3 إلى n = 2','من n = 4 إلى n = 1','من n = 1 إلى n = 4'],a:2,f:'الانتقال من مستوى أعلى إلى أدنى يُطلق فوتونًا، وكلما كان فرق الطاقة أكبر كانت طاقة الفوتون أكبر، وأكبرها هنا من n = 4 إلى n = 1. أما من n = 1 إلى n = 4 فهو امتصاص لا انبعاث.'},
+{s:'الطبيعة الموجية للجسيمات (دي برولي)',q:'إلكترون وبروتون يتحركان بالسرعة نفسها. أيهما طوله الموجي (حسب دي برولي) أكبر؟',o:['البروتون، لأن كتلته أكبر','الإلكترون، لأن كتلته أصغر','متساويان، لأن السرعة نفسها','لا طول موجي للجسيمات المتحركة'],a:1,f:'حسب دي برولي λ = h ÷ mv، فإذا تساوت السرعة كان الطول الموجي أكبر للجسيم الأصغر كتلة، وهو الإلكترون.'},
+{s:'المستويات الثانوية والمستويات الفرعية',q:'كم عدد المستويات الفرعية (المجالات) في المستوى الثانوي 3p، وما أقصى عدد من الإلكترونات يستوعبه؟',o:['1 و 2','3 و 6','5 و 10','3 و 3'],a:1,f:'المستوى الثانوي p فيه 3 مستويات فرعية (مجالات)، وكل مستوى فرعي يتسع لإلكترونين، فيتسع لـ 6 إلكترونات.'},
+{s:'أوفباو وباولي وهوند',q:'وُزّعت إلكترونات 2p³ هكذا: إلكترونان في المجال الأول، وإلكترون في المجال الثاني، والمجال الثالث فارغ. ما الذي يخالفه هذا التوزيع؟',o:['مبدأ أوفباو','مبدأ باولي','قاعدة هوند','مبدأ هايزنبرج للشك'],a:2,f:'قاعدة هوند: تشغل الإلكترونات المستويات الفرعية المتساوية في الطاقة فرادى أولًا وبالاتجاه نفسه، ثم تزدوج. والصحيح لـ 2p³ إلكترون في كل مجال.'},
+{s:'التوزيع الإلكتروني وترميز الغاز النبيل',q:'ما التوزيع الإلكتروني لذرة الحديد Fe (العدد الذري 26) بترميز الغاز النبيل؟ (Ar = 18)',o:['[Ar] 4s² 3d⁶','[Ar] 3d⁸','[Ar] 4s² 4p⁶','[Kr] 4s² 3d⁶'],a:0,f:'الحديد 26 إلكترونًا: 18 منها في [Ar]، والباقي 8 تتوزع 4s² ثم 3d⁶.'},
+{s:'إلكترونات التكافؤ وتمثيل لويس',q:'عنصر توزيعه الإلكتروني [Ne] 3s² 3p⁵. كم عدد إلكترونات تكافئه، وكم نقطة تُرسم حول رمزه في التمثيل النقطي (لويس)؟',o:['5 و 5','7 و 7','17 و 7','2 و 2'],a:1,f:'إلكترونات التكافؤ هي إلكترونات المستوى الرئيس الأخير (3s² 3p⁵)، وعددها 2 + 5 = 7، وتُرسم 7 نقاط حول الرمز.'}
 ]};
 const preDone=u=>LOC.tries['pre'+u.id]>0;
+// مراجعة الإجابات بعد الاختبار: سؤال، إجابة الطالبة، الإجابة الصحيحة، والتغذية الراجعة
+function revHtml(items){return items.map((x,n)=>{const ok=x.my===x.a,has=x.my!=null;
+  return `<li class="${ok?'rok':''}"><span class="rq">${n+1}. ${esc(x.q)}</span>`+
+  (has?`<span class="rmy">${ok?'✓ إجابتك صحيحة: ':'✗ إجابتك: '}${esc(x.o[x.my]??'لم تُجيبي')}</span>`:'')+
+  (ok?'':`<em>الإجابة الصحيحة: ${esc(x.o[x.a])}</em>`)+(x.f?`<span class="rf">${x.f.split('§').map((t,j)=>j?`<span dir="ltr" style="display:block;text-align:left">${esc(t)}</span>`:esc(t)).join('')}</span>`:'')+'</li>'}).join('')}
+const revItems=(qs,an)=>qs.map((q,k)=>({q:q.q,o:q.o,a:q.a,f:q.f||'',my:an?an[k]:null}));
+function showPreReview(u){
+  const k='pre'+u.id,saved=(LOC.rev||{})[k],items=saved||revItems(PRE[u.id],null),ok=saved?saved.filter(x=>x.my===x.a).length:LOC.best[k];
+  cur={u,key:k,isT:false};mode='done';
+  result({score:`${ok??'-'} / ${items.length}`,ratio:(ok||0)/items.length,msg:saved?'هذه إجاباتك في الاختبار القبلي، راجعي ما أخطأتِ فيه':'هذه أسئلة الاختبار القبلي وإجاباتها الصحيحة',
+    gain:0,why:'',a:Math.round((ok||0)/items.length*100)+'%',al:'النسبة',best:ok??'-',bl:'درجتك القبلية',tries:1,
+    secs:'',redo:false,again:'',mast:null,rev:revHtml(items),revT:saved?'راجعي إجاباتك':'نموذج الإجابة',head:'مراجعة الاختبار القبلي'});
+}
 // التقويم الذاتي إجباري قبل أي مهمة: يُقفل فقط إذا تأكدنا أنها لم تُنجزه
 const TQ_REQUIRED=true;
 const tqLocked=()=>TQ_REQUIRED&&!!API&&!!U&&!U.local&&LOC.tq===false;
@@ -402,7 +419,7 @@ function home(){
   $('units').innerHTML=UNITS.map((u,ui)=>{
     if(!OPEN_UNITS.includes(String(u.id)))return `<div class="item" style="opacity:.6;cursor:default"><span class="dot" style="background:#C9C2B2">🔒</span><span><b>الوحدة ${esc(u.id)}: ${esc(u.name)}</b><small>تُفتح عندما نبدأ مراجعتها</small></span><span class="tag">مقفلة</span></div>`;
     const hasPre=!!PRE[u.id],pd=!hasPre||preDone(u),pb=lessonBest('pre'+u.id);
-    const preItem=hasPre?`<button class="item${pd?'':' test'}" data-u="${ui}" data-l="pre"${pd?' style="cursor:default"':''}><span class="dot" style="background:${pd?'#18A77B':'#FF7A35'}">${pd?'✓':'🚩'}</span><span><b>الاختبار القبلي</b><small>${pd?'أنجزتِه، وهذه نقطة بدايتك':'ابدئي من هنا · 10 أسئلة · محاولة واحدة'}</small></span><span class="tag${pd?' done':''}">${pd?(pb??'-')+' / '+PRE[u.id].length:'ابدئي'}</span></button>`:'';
+    const preItem=hasPre?`<button class="item${pd?'':' test'}" data-u="${ui}" data-l="pre"><span class="dot" style="background:${pd?'#18A77B':'#FF7A35'}">${pd?'✓':'🚩'}</span><span><b>الاختبار القبلي</b><small>${pd?'أنجزتِه · اضغطي لمراجعة إجاباتك':'ابدئي من هنا · 10 أسئلة · محاولة واحدة'}</small></span><span class="tag${pd?' done':''}">${pd?(pb??'-')+' / '+PRE[u.id].length:'ابدئي'}</span></button>`:'';
     const lockL=!pd;
     const done=u.lessons.filter(l=>(lessonBest(l.k)??-1)>=8).length+((lessonBest('test'+u.id)??-1)>=90?1:0),tot=u.lessons.length+1;
     return `<h2>الوحدة ${esc(u.id)}: ${esc(u.name)}</h2><div class="muted">أنجزتِ ${done} من ${tot}</div><div class="prog"><i style="width:${done/tot*100}%"></i></div>`+preItem+
@@ -410,7 +427,7 @@ function home(){
     (TEST_LOCKED?`<div class="item test" style="opacity:.75;cursor:default"><span class="dot" style="background:#C9C2B2">🔒</span><span><b>تقييم نهاية الوحدة</b><small>اختبار تحصيلي بعدي · يُفتح بعد انتهاء التدريب</small></span><span class="tag">مقفل</span></div>`:`<button class="item test" data-u="${ui}" data-l="test"><span class="dot" style="background:#FFC93C">★</span><span><b>تقييم نهاية الوحدة</b><small>20 سؤالًا · 25 دقيقة</small></span><span class="tag${(lessonBest('test'+u.id)??-1)>=90?' done':''}">${lessonBest('test'+u.id)==null?'ابدئي':'أعلى نسبة '+lessonBest('test'+u.id)+'%'}</span></button>`)}).join('<hr style="border:0;border-top:2px solid var(--line);margin:18px 0">');
   navOn('home');show('vHome');
 }
-$('units').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(tqLocked()){location.href='taqyeem.html';return}if(!b||(TEST_LOCKED&&b.dataset.l==='test'))return;if(b.dataset.l==='pre'&&preDone(UNITS[+b.dataset.u]))return;intro(+b.dataset.u,b.dataset.l)});
+$('units').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(tqLocked()){location.href='taqyeem.html';return}if(!b||(TEST_LOCKED&&b.dataset.l==='test'))return;if(b.dataset.l==='pre'&&preDone(UNITS[+b.dataset.u]))return showPreReview(UNITS[+b.dataset.u]);intro(+b.dataset.u,b.dataset.l)});
 document.addEventListener('click',e=>{if(e.target.closest('.js-home'))home()});
 const navOn=v=>{for(const b of $('nav').children)b.classList.toggle('on',b.dataset.v===v)};
 $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;v==='home'?home():v==='board'?boardView():meView()});
@@ -422,7 +439,7 @@ function intro(ui,l){
     cur={u,les:{k:'pre'+u.id,name:'الاختبار القبلي',q:PRE[u.id]},isT:false,isPre:true,key:'pre'+u.id};
     setHead(`الاختبار القبلي · الوحدة ${u.id}`,`${PRE[u.id].length} أسئلة · محاولة واحدة`);
     $('sTitle').textContent='من أين نبدأ؟';
-    $('sRules').innerHTML=[`${PRE[u.id].length} أسئلة تقيس مهارات وحدة «${u.name}».`,'محاولة واحدة فقط، فأجيبي بنفسك وبصدق: الهدف أن نعرف من أين نبدأ، وليس الدرجة.','لا تلميحات أثناء الاختبار، والنتيجة تظهر في النهاية.','20 نقطة لإكماله مهما كانت نتيجتك، وبعده تُفتح دروس الوحدة.'].map(x=>`<li>${x}</li>`).join('');
+    $('sRules').innerHTML=[`${PRE[u.id].length} أسئلة تقيس مهارات وحدة «${u.name}».`,'محاولة واحدة فقط، فأجيبي بنفسك وبصدق: الهدف أن نعرف من أين نبدأ، وليس الدرجة.','لا تلميحات أثناء الاختبار، وفي النهاية تظهر نتيجتك مع مراجعة كل سؤال: إجابتك، والإجابة الصحيحة، وسببها.','20 نقطة لإكماله مهما كانت نتيجتك، وبعده تُفتح دروس الوحدة.'].map(x=>`<li>${x}</li>`).join('');
     $('best').textContent='';$('go').textContent='ابدئي الاختبار القبلي';$('go').disabled=false;$('easyCard').hidden=true;
     show('vStart');return;
   }
@@ -502,12 +519,13 @@ $('next').onclick=()=>{i++;if(i<set.length)render();else mode==='test'?finishTes
 async function finishPre(){
   if(mode!=='pre')return;mode='done';
   let ok=0;const weak=[];set.forEach((q,k)=>{if(ans[k]===q.a)ok++;else weak.push(q.s)});
+  const items=revItems(set,ans);LOC.rev=LOC.rev||{};LOC.rev[cur.key]=items;saveLoc();
   await record('practice',ok,set.length,20);
   result({score:`${ok} / ${set.length}`,ratio:ok/set.length,
     msg:ok>=9?'بداية قوية! المراجعة ستثبّت إتقانك':ok>=6?'بداية جيدة، والمراجعة ستكمل الصورة':'هذه نقطة بدايتك، وكل درس قادم سيرفعك خطوة',
     gain:20,why:'20 لإكمال الاختبار القبلي',a:Math.round(ok/set.length*100)+'%',al:'النسبة',best:ok,bl:'درجتك القبلية',tries:1,
     secs:weak.length?weak.map(x=>`<li><span>${esc(x)}</span><b>نراجعها معًا</b></li>`).join(''):'<li><span>أجبتِ عن كل المهارات إجابة صحيحة</span><b>👏</b></li>',
-    redo:false,again:'',mast:null,rev:'',head:'انتهى الاختبار القبلي'});
+    redo:false,again:'',mast:null,rev:revHtml(items),revT:'راجعي إجاباتك',head:'انتهى الاختبار القبلي'});
 }
 $('quit').onclick=()=>{clearInterval(tick);home()};
 
@@ -527,7 +545,7 @@ function result(o){
   $('arc').style.strokeDashoffset=314-314*o.ratio;
   $('secs').innerHTML=o.secs||'';$('redo').hidden=!o.redo;$('again').hidden=!o.again;$('again').textContent=o.again||'';
   $('mast').hidden=!o.mast;if(o.mast){$('mastT').textContent=o.mast[0];$('mastS').textContent=o.mast[1]}
-  $('revCard').hidden=!o.rev;$('rev').innerHTML=o.rev||'';
+  $('revCard').hidden=!o.rev;$('rev').innerHTML=o.rev||'';$('revT').textContent=o.revT||'أسئلة احتاجت محاولة ثانية';
   setHead($('hTitle').textContent,o.head);show('vR');
 }
 async function finishPractice(){
@@ -561,7 +579,7 @@ async function finishTest(){
     a:pct+'%',al:'النسبة',best:LOC.best[k]+'%',bl:'أعلى نسبة',tries:LOC.tries[k],
     secs:cur.u.lessons.map((l,n)=>`<li><span>${esc(l.name)}</span><b>${per[n][0]} من ${per[n][1]}</b></li>`).join(''),
     redo:missed.length,again:'أعيدي التقييم بأسئلة جديدة وتفوّقي على نتيجتك',
-    mast:pct>=90?['أتقنتِ الوحدة!','شهادة إتقان الوحدة تنتظرك في صفحة «المتصدرات».']:null,head:'انتهى التقييم'});
+    mast:pct>=90?['أتقنتِ الوحدة!','شهادة إتقان الوحدة تنتظرك في صفحة «المتصدرات».']:null,rev:revHtml(revItems(set,ans)),revT:'راجعي إجاباتك',head:'انتهى التقييم'});
 }
 $('redo').onclick=()=>startPractice(missed,true);
 $('again').onclick=()=>cur.isT?(intro(UNITS.indexOf(cur.u),'test'),gatedTest($('go'))):startPractice(cur.les.q);
