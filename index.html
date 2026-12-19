@@ -364,26 +364,56 @@ async function refresh(){
 function lessonBest(k){return LOC.best[k]}
 // قفل تقييم نهاية الوحدة (البعدي) حتى ينتهي التدريب: غيّريها إلى false للفتح
 const TEST_LOCKED=true;
+// الوحدات المفتوحة الآن (الوحدة التي تُراجَع فقط)، وغيرها يظهر مقفلًا
+const OPEN_UNITS=['1'];
+// الاختبار القبلي لكل وحدة: محاولة واحدة، دون تلميحات، ويُفتح التدريب بعده
+const PRE={'1':[
+{s:'العلاقة بين الطول الموجي والتردد',q:'محطة إذاعية تبث موجاتها بتردد 1.0×10⁸ Hz. ما الطول الموجي لهذه الموجات؟ (c = 3×10⁸ m/s)',o:['3 m','0.33 m','3×10¹⁶ m','30 m'],a:0},
+{s:'الطيف الكهرومغناطيسي',q:'أي ترتيب للإشعاعات الآتية تصاعدي (من الأقل إلى الأعلى) حسب طاقة الفوتون؟',o:['الراديو ← الضوء المرئي ← فوق البنفسجية ← الأشعة السينية','الأشعة السينية ← فوق البنفسجية ← الضوء المرئي ← الراديو','الضوء المرئي ← الراديو ← الأشعة السينية ← فوق البنفسجية','الراديو ← فوق البنفسجية ← الضوء المرئي ← الأشعة السينية'],a:0},
+{s:'طاقة الكم (E = hf)',q:'فوتون طاقته 3.978×10⁻¹⁹ J. ما تردده؟ (h = 6.63×10⁻³⁴ J.s)',o:['6.0×10¹⁴ Hz','2.64×10⁻⁵² Hz','1.67×10⁻¹⁵ Hz','6.0×10⁻¹⁴ Hz'],a:0},
+{s:'التأثير الكهروضوئي',q:'تردد العتبة لفلز 5.5×10¹⁴ Hz. سقط عليه ضوء تردده 4.0×10¹⁴ Hz بشدة عالية جدًا ولمدة طويلة. ماذا يحدث؟',o:['تنبعث إلكترونات كثيرة لأن شدة الضوء عالية','لا تنبعث إلكترونات لأن تردد الضوء أقل من تردد العتبة','تنبعث إلكترونات بعد مرور وقت كافٍ','تنبعث إلكترونات قليلة لأن التردد منخفض'],a:1},
+{s:'نموذج بور وطيف الانبعاث',q:'في ذرة الهيدروجين، أي انتقال للإلكترون يُطلق فوتونًا له أعلى طاقة؟',o:['من n = 2 إلى n = 1','من n = 3 إلى n = 2','من n = 4 إلى n = 1','من n = 1 إلى n = 4'],a:2},
+{s:'الطبيعة الموجية للجسيمات (دي برولي)',q:'إلكترون وبروتون يتحركان بالسرعة نفسها. أيهما طوله الموجي (حسب دي برولي) أكبر؟',o:['البروتون، لأن كتلته أكبر','الإلكترون، لأن كتلته أصغر','متساويان، لأن السرعة نفسها','لا طول موجي للجسيمات المتحركة'],a:1},
+{s:'المستويات الثانوية والمستويات الفرعية',q:'كم عدد المستويات الفرعية (المجالات) في المستوى الثانوي 3p، وما أقصى عدد من الإلكترونات يستوعبه؟',o:['1 و 2','3 و 6','5 و 10','3 و 3'],a:1},
+{s:'أوفباو وباولي وهوند',q:'وُزّعت إلكترونات 2p³ هكذا: إلكترونان في المجال الأول، وإلكترون في المجال الثاني، والمجال الثالث فارغ. ما الذي يخالفه هذا التوزيع؟',o:['مبدأ أوفباو','مبدأ باولي','قاعدة هوند','مبدأ هايزنبرج للشك'],a:2},
+{s:'التوزيع الإلكتروني وترميز الغاز النبيل',q:'ما التوزيع الإلكتروني لذرة الحديد Fe (العدد الذري 26) بترميز الغاز النبيل؟ (Ar = 18)',o:['[Ar] 4s² 3d⁶','[Ar] 3d⁸','[Ar] 4s² 4p⁶','[Kr] 4s² 3d⁶'],a:0},
+{s:'إلكترونات التكافؤ وتمثيل لويس',q:'عنصر توزيعه الإلكتروني [Ne] 3s² 3p⁵. كم عدد إلكترونات تكافئه، وكم نقطة تُرسم حول رمزه في التمثيل النقطي (لويس)؟',o:['5 و 5','7 و 7','17 و 7','2 و 2'],a:1}
+]};
+const preDone=u=>LOC.tries['pre'+u.id]>0;
+
 function home(){
   clearInterval(tick);$('bar').hidden=true;
   setHead(`أهلًا يا ${first1(U.name)}، جاهزة للتدريب؟`,'منصة نواة');
   $('dua').textContent=DUAS[Math.floor(Date.now()/864e5)%DUAS.length];
   const away=U.away>=7;$('awayCard').hidden=!away;if(away)$('awayMsg').textContent=AWAY[U.away%AWAY.length];
   $('units').innerHTML=UNITS.map((u,ui)=>{
+    if(!OPEN_UNITS.includes(String(u.id)))return `<div class="item" style="opacity:.6;cursor:default"><span class="dot" style="background:#C9C2B2">🔒</span><span><b>الوحدة ${esc(u.id)}: ${esc(u.name)}</b><small>تُفتح عندما نبدأ مراجعتها</small></span><span class="tag">مقفلة</span></div>`;
+    const hasPre=!!PRE[u.id],pd=!hasPre||preDone(u),pb=lessonBest('pre'+u.id);
+    const preItem=hasPre?`<button class="item${pd?'':' test'}" data-u="${ui}" data-l="pre"${pd?' style="cursor:default"':''}><span class="dot" style="background:${pd?'#18A77B':'#FF7A35'}">${pd?'✓':'🚩'}</span><span><b>الاختبار القبلي</b><small>${pd?'أنجزتِه، وهذه نقطة بدايتك':'ابدئي من هنا · 10 أسئلة · محاولة واحدة'}</small></span><span class="tag${pd?' done':''}">${pd?(pb??'-')+' / '+PRE[u.id].length:'ابدئي'}</span></button>`:'';
+    const lockL=!pd;
     const done=u.lessons.filter(l=>(lessonBest(l.k)??-1)>=8).length+((lessonBest('test'+u.id)??-1)>=90?1:0),tot=u.lessons.length+1;
-    return `<h2>الوحدة ${esc(u.id)}: ${esc(u.name)}</h2><div class="muted">أنجزتِ ${done} من ${tot}</div><div class="prog"><i style="width:${done/tot*100}%"></i></div>`+
-    u.lessons.map((l,n)=>{const b=lessonBest(l.k);return `<button class="item" data-u="${ui}" data-l="${n}"><span class="dot" style="background:${COLORS[n%6]}">${n+1}</span><span><b>${esc(l.name)}</b><small>${l.q.length} سؤالًا · تدريب ${N} أسئلة</small></span><span class="tag${(b??-1)>=8?' done':''}">${b==null?'ابدئي':'أعلى درجة '+b+'/'+N}</span></button>`}).join('')+
+    return `<h2>الوحدة ${esc(u.id)}: ${esc(u.name)}</h2><div class="muted">أنجزتِ ${done} من ${tot}</div><div class="prog"><i style="width:${done/tot*100}%"></i></div>`+preItem+
+    u.lessons.map((l,n)=>{const b=lessonBest(l.k);if(lockL)return `<div class="item" style="opacity:.6;cursor:default"><span class="dot" style="background:#C9C2B2">🔒</span><span><b>${esc(l.name)}</b><small>يُفتح بعد الاختبار القبلي</small></span><span class="tag">مقفل</span></div>`;return `<button class="item" data-u="${ui}" data-l="${n}"><span class="dot" style="background:${COLORS[n%6]}">${n+1}</span><span><b>${esc(l.name)}</b><small>${l.q.length} سؤالًا · تدريب ${N} أسئلة</small></span><span class="tag${(b??-1)>=8?' done':''}">${b==null?'ابدئي':'أعلى درجة '+b+'/'+N}</span></button>`}).join('')+
     (TEST_LOCKED?`<div class="item test" style="opacity:.75;cursor:default"><span class="dot" style="background:#C9C2B2">🔒</span><span><b>تقييم نهاية الوحدة</b><small>اختبار تحصيلي بعدي · يُفتح بعد انتهاء التدريب</small></span><span class="tag">مقفل</span></div>`:`<button class="item test" data-u="${ui}" data-l="test"><span class="dot" style="background:#FFC93C">★</span><span><b>تقييم نهاية الوحدة</b><small>20 سؤالًا · 25 دقيقة</small></span><span class="tag${(lessonBest('test'+u.id)??-1)>=90?' done':''}">${lessonBest('test'+u.id)==null?'ابدئي':'أعلى نسبة '+lessonBest('test'+u.id)+'%'}</span></button>`)}).join('<hr style="border:0;border-top:2px solid var(--line);margin:18px 0">');
   navOn('home');show('vHome');
 }
-$('units').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b&&!(TEST_LOCKED&&b.dataset.l==='test'))intro(+b.dataset.u,b.dataset.l)});
+$('units').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b||(TEST_LOCKED&&b.dataset.l==='test'))return;if(b.dataset.l==='pre'&&preDone(UNITS[+b.dataset.u]))return;intro(+b.dataset.u,b.dataset.l)});
 document.addEventListener('click',e=>{if(e.target.closest('.js-home'))home()});
 const navOn=v=>{for(const b of $('nav').children)b.classList.toggle('on',b.dataset.v===v)};
 $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;v==='home'?home():v==='board'?boardView():meView()});
 
 /* ===== البداية ===== */
 function intro(ui,l){
-  const u=UNITS[ui],isT=l==='test',les=isT?null:u.lessons[+l];
+  const u=UNITS[ui];
+  if(l==='pre'){
+    cur={u,les:{k:'pre'+u.id,name:'الاختبار القبلي',q:PRE[u.id]},isT:false,isPre:true,key:'pre'+u.id};
+    setHead(`الاختبار القبلي · الوحدة ${u.id}`,`${PRE[u.id].length} أسئلة · محاولة واحدة`);
+    $('sTitle').textContent='من أين نبدأ؟';
+    $('sRules').innerHTML=[`${PRE[u.id].length} أسئلة تقيس مهارات وحدة «${u.name}».`,'محاولة واحدة فقط، فأجيبي بنفسك وبصدق: الهدف أن نعرف من أين نبدأ، وليس الدرجة.','لا تلميحات أثناء الاختبار، والنتيجة تظهر في النهاية.','20 نقطة لإكماله مهما كانت نتيجتك، وبعده تُفتح دروس الوحدة.'].map(x=>`<li>${x}</li>`).join('');
+    $('best').textContent='';$('go').textContent='ابدئي الاختبار القبلي';$('go').disabled=false;$('easyCard').hidden=true;
+    show('vStart');return;
+  }
+  const isT=l==='test',les=isT?null:u.lessons[+l];
   cur={u,les,isT,key:isT?'test'+u.id:les.k};
   setHead(isT?`تقييم الوحدة ${u.id}`:les.name,isT?'20 سؤالًا · 25 دقيقة':`تدريب · ${N} أسئلة`);
   $('sTitle').textContent=isT?'تقييم نهاية الوحدة':'جاهزة يا بطلة؟';
@@ -417,7 +447,8 @@ async function gatedTest(btn){
   }catch(e){}
   btn.disabled=false;btn.textContent=old;startTest();
 }
-$('go').onclick=()=>cur.isT?gatedTest($('go')):startPractice(cur.les.q);
+$('go').onclick=()=>cur.isPre?startPre():cur.isT?gatedTest($('go')):startPractice(cur.les.q);
+function startPre(){if(preDone(cur.u))return home();mode='pre';set=cur.les.q.map(q=>({...q,ord:shuf([0,1,2,3])}));i=0;ans=[];$('bar').hidden=false;$('cPts').textContent='';show('vQ');render()}
 
 function startPractice(list,rv=false){mode=rv?'review':'practice';cur.prevBest=LOC.best[cur.key];cur.firstTry=!rv&&!(LOC.tries[cur.key]>0);set=shuf(list).slice(0,rv?list.length:N).map(q=>({...q,ord:shuf([0,1,2,3])}));i=0;pts=0;first=0;missed=[];$('bar').hidden=false;show('vQ');render()}
 function startTest(){
@@ -430,17 +461,17 @@ function startTest(){
 function render(){
   const q=set[i];wrong=0;
   $('qNum').textContent=(mode==='review'?'مراجعة: ':'')+`السؤال ${i+1} من ${set.length}`;
-  $('cProg').textContent=mode==='test'?'تقييم الوحدة':mode==='review'?'مراجعة الأخطاء':`السؤال ${i+1} من ${set.length}`;
+  $('cProg').textContent=mode==='pre'?'الاختبار القبلي':mode==='test'?'تقييم الوحدة':mode==='review'?'مراجعة الأخطاء':`السؤال ${i+1} من ${set.length}`;
   $('barI').style.width=(i/set.length*100)+'%';
   $('qText').textContent=q.q;
   $('opts').innerHTML=q.ord.map((o,k)=>`<button class="opt" data-o="${o}"><span class="l">${L[k]}</span><span>${esc(q.o[o])}</span></button>`).join('');
-  $('fb').innerHTML='';$('next').hidden=mode!=='test';$('next').disabled=true;
-  $('next').textContent=i===set.length-1?(mode==='test'?'أنهي التقييم':'اعرضي نتيجتي'):'التالي';
+  $('fb').innerHTML='';$('next').hidden=mode!=='test'&&mode!=='pre';$('next').disabled=true;
+  $('next').textContent=i===set.length-1?(mode==='test'?'أنهي التقييم':mode==='pre'?'أنهي الاختبار':'اعرضي نتيجتي'):'التالي';
 }
 $('opts').addEventListener('click',e=>{
   const b=e.target.closest('.opt');if(!b||b.disabled)return;
   const q=set[i],o=+b.dataset.o;
-  if(mode==='test'){for(const x of $('opts').children)x.classList.remove('sel');b.classList.add('sel');ans[i]=o;$('next').disabled=false;return}
+  if(mode==='test'||mode==='pre'){for(const x of $('opts').children)x.classList.remove('sel');b.classList.add('sel');ans[i]=o;$('next').disabled=false;return}
   if(o===q.a){
     b.classList.add('ok');for(const x of $('opts').children)x.disabled=true;
     let g='';if(mode==='practice'&&cur.firstTry){const gain=10+(wrong===0?5:0);pts+=gain;g=` (+${gain})`}
@@ -454,7 +485,17 @@ $('opts').addEventListener('click',e=>{
       :`<div class="msg hint"><b>تلميح</b>${esc(q.h)}${v?`<a class="btn ghost" href="${esc(v)}" target="_blank" rel="noopener">تابعي الشرح الميسّر لكِ</a>`:''}</div>`;
   }
 });
-$('next').onclick=()=>{i++;if(i<set.length)render();else mode==='test'?finishTest():finishPractice()};
+$('next').onclick=()=>{i++;if(i<set.length)render();else mode==='test'?finishTest():mode==='pre'?finishPre():finishPractice()};
+async function finishPre(){
+  if(mode!=='pre')return;mode='done';
+  let ok=0;const weak=[];set.forEach((q,k)=>{if(ans[k]===q.a)ok++;else weak.push(q.s)});
+  await record('practice',ok,set.length,20);
+  result({score:`${ok} / ${set.length}`,ratio:ok/set.length,
+    msg:ok>=9?'بداية قوية! المراجعة ستثبّت إتقانك':ok>=6?'بداية جيدة، والمراجعة ستكمل الصورة':'هذه نقطة بدايتك، وكل درس قادم سيرفعك خطوة',
+    gain:20,why:'20 لإكمال الاختبار القبلي',a:Math.round(ok/set.length*100)+'%',al:'النسبة',best:ok,bl:'درجتك القبلية',tries:1,
+    secs:weak.length?weak.map(x=>`<li><span>${esc(x)}</span><b>نراجعها معًا</b></li>`).join(''):'<li><span>أجبتِ عن كل المهارات إجابة صحيحة</span><b>👏</b></li>',
+    redo:false,again:'',mast:null,rev:'',head:'انتهى الاختبار القبلي'});
+}
 $('quit').onclick=()=>{clearInterval(tick);home()};
 
 async function record(kind,score,total,points){
