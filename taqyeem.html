@@ -256,7 +256,7 @@ td.n{text-align:start;white-space:nowrap}
     <h2>شكرًا لكِ</h2>
     <p>وصل تقييمك، ونبدأ معًا خطة المراجعة نحو التمكّن 💪</p>
     <div class="sum" id="sum"></div>
-    <a class="btn ghost" href="index.html" style="margin-top:16px;text-decoration:none">الذهاب إلى نواة</a>
+    <a class="btn ghost" id="goBack" href="index.html" style="margin-top:16px;text-decoration:none">الذهاب إلى نواة</a>
   </div>
 </section>
 
@@ -370,6 +370,7 @@ function renderT(){
 }
 
 const QS=new URLSearchParams(location.search),PREVIEW=QS.has('preview');
+if(QS.get('back')==='tests'){$('goBack').href='tests.html';$('goBack').textContent='الذهاب إلى الاختبارات'}
 async function preview(){
   setHead('التقويم الذاتي للمهارات','معاينة المعلمة · لا يُحفظ شيء');show('vLoad');
   try{const s=await call('tqSkills');if(!s.ok)throw 0;SK=s.skills;U={name:'معاينة المعلمة'};buildForm({name:'معاينة',code:'نسخة المعاينة'})}

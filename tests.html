@@ -293,6 +293,8 @@ async function loadList(){
     const r=await call('txList',{id:U.id,token:U.token});
     if(r.err==='auth'){U=null;ls.set('nawah-user',null);show('vLogin');return}
     if(!r.ok)throw 0;
+    // التقويم الذاتي إجباري قبل أي مهمة
+    try{const m=await call('tqMine',{id:U.id,token:U.token});if(m.ok&&!m.last){location.href='taqyeem.html?back=tests';return}}catch(e){}
     $('hi').textContent='أهلًا '+String(r.name||'').split(' ')[0];
     const box=$('list');box.textContent='';
     if(!r.tests.length)box.appendChild(el('div','card muted','لا توجد اختبارات بعد.'));
