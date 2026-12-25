@@ -277,7 +277,7 @@ label.f{display:block;margin-top:12px;font-weight:700;font-size:15px}
     <div class="stats">
       <div class="st"><b id="rA"></b><span id="rAl"></span></div>
       <div class="st"><b id="rBest"></b><span id="rBl"></span></div>
-      <div class="st"><b id="rTries"></b><span>محاولات</span></div>
+      <div class="st"><b id="rTries"></b><span id="rTl">محاولات</span></div>
     </div>
     <ul class="sec" id="secs"></ul>
     <button class="btn" id="redo" hidden>راجعي أخطاءك الآن</button>
@@ -561,7 +561,7 @@ function result(o){
   $('barI').style.width='100%';
   $('rScore').textContent=o.score;$('rMsg').textContent=o.msg;
   $('gain').parentElement.hidden=!o.gain&&!o.why;$('gain').textContent=o.gain?'+'+o.gain+' نقطة':'التدريب مكسب';$('gainWhy').textContent=o.why||'';
-  $('rA').textContent=o.a;$('rAl').textContent=o.al;$('rBest').textContent=o.best;$('rBl').textContent=o.bl;$('rTries').textContent=o.tries;
+  $('rA').textContent=o.a;$('rAl').textContent=o.al;$('rBest').textContent=o.best;$('rBl').textContent=o.bl;$('rTries').textContent=o.tries;$('rTl').textContent=o.tl||'محاولات';
   $('arc').style.strokeDashoffset=314-314*o.ratio;
   $('secs').innerHTML=o.secs||'';$('redo').hidden=!o.redo;$('again').hidden=!o.again;$('again').textContent=o.again||'';
   $('mast').hidden=!o.mast;if(o.mast){$('mastT').textContent=o.mast[0];$('mastS').textContent=o.mast[1]}
@@ -581,7 +581,7 @@ async function finishPractice(){
   result({score:`${first} / ${set.length}`,ratio:first/set.length,
     msg:mode==='review'?'أنهيتِ مراجعة أخطائك':first>=9?'ممتازة! أتقنتِ الدرس':first>=7?'رائع، اقتربتِ من الإتقان':'بداية جميلة، والتدريب يصنع الفرق',
     gain:mode==='practice'?pts+(r.bonus||0):0,why:why+(r.bonus?' + 20 ليوم تدريب متتالٍ':''),
-    a:pts,al:'نقطة',best:cur.isT?(LOC.best[k]??'-')+'%':(LOC.best[k]??'-'),bl:cur.isT?'أعلى نسبة':'أعلى درجة',tries:LOC.tries[k]||0,
+    a:pts,al:'نقطة',best:cur.isT?(LOC.best[k]??'-')+'%':(LOC.best[k]??'-'),bl:cur.isT?'أعلى نسبة':'أعلى درجة',tries:LOC.tries[k]||0,tl:mode==='review'?'محاولات التدريب (المراجعة لا تُحسب)':'محاولات التدريب',
     redo:mode==='practice'&&missed.length,again:'تدرّبي مرة أخرى بأسئلة جديدة',
     mast:mode==='practice'&&first>=9?['أتقنتِ هذا الدرس!','جاهزة لتقييم نهاية الوحدة']:null,
     rev:mode==='practice'&&missed.length?missed.map(q=>`<li>${esc(q.q)}<em>${esc(q.o[q.a])}</em></li>`).join(''):'',head:mode==='review'?'انتهت المراجعة':'انتهى التدريب'});
