@@ -500,7 +500,7 @@ async function gatedTest(btn){
 $('go').onclick=()=>cur.isPre?startPre():cur.isT?gatedTest($('go')):startPractice(cur.les.q);
 function startPre(){if(preDone(cur.u))return home();mode='pre';set=cur.les.q.map(q=>({...q,ord:shuf([0,1,2,3])}));i=0;ans=[];$('bar').hidden=false;$('cPts').textContent='';show('vQ');render()}
 
-function startPractice(list,rv=false){mode=rv?'review':'practice';cur.prevBest=LOC.best[cur.key];cur.firstTry=!rv&&!(LOC.tries[cur.key]>0);set=shuf(list).slice(0,rv?list.length:N).map(q=>({...q,ord:shuf([0,1,2,3])}));i=0;pts=0;first=0;missed=[];$('bar').hidden=false;show('vQ');render()}
+function startPractice(list,rv=false){mode=rv?'review':'practice';cur.prevBest=LOC.best[cur.key];cur.firstTry=!rv&&!(LOC.tries[cur.key]>0);{const sn=new Set(rv?[]:(LOC.seen[cur.key]||[])),a=shuf(list);set=(rv?a:[...a.filter(q=>!sn.has(q.q)),...a.filter(q=>sn.has(q.q))]).slice(0,rv?list.length:N).map(q=>({...q,ord:shuf([0,1,2,3])}))}i=0;pts=0;first=0;missed=[];$('bar').hidden=false;show('vQ');render()}
 function startTest(){
   mode='test';const seen=new Set(LOC.seen[cur.key]||[]);
   set=shuf(cur.u.lessons.flatMap((l,n)=>{const a=shuf(l.q);const k=Math.round(20*l.q.length/cur.u.lessons.reduce((s,x)=>s+x.q.length,0));return [...a.filter(q=>!seen.has(q.q)),...a.filter(q=>seen.has(q.q))].slice(0,cur.u.lessons.length===3?PICK[n]:k).map(q=>({...q,sec:n}))})).map(q=>({...q,ord:shuf([0,1,2,3])}));
@@ -576,6 +576,7 @@ async function finishPractice(){
     else{const imp=Math.max(0,first-Math.max(pb,0));pts=imp*5;why=imp?`5 لكل إجابة زادت على أعلى درجة لكِ (+${imp})`:'لا نقاط هذه المرة لأن النتيجة لم تتجاوز أعلى درجة لكِ، والتدريب نفسه هو المكسب'}
     if(mastB){pts+=mastB;why+=cur.firstTry?' + 30 لإتقان الدرس من أول تدريب':' + 10 للوصول إلى الإتقان'}
   }
+  if(mode==='practice'){const k0=cur.key,all=new Set([...(LOC.seen[k0]||[]),...set.map(q=>q.q)]);LOC.seen[k0]=all.size>=cur.les.q.length?set.map(q=>q.q):[...all];saveLoc()}
   let r={bonus:0};if(mode==='practice')r=await record('practice',first,set.length,pts);
   const k=cur.key;
   result({score:`${first} / ${set.length}`,ratio:first/set.length,
