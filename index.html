@@ -661,7 +661,7 @@ $('logout').onclick=()=>{U=null;ls.set('nawah-user',null);LOC={pts:0,best:{},tri
 (async()=>{
   $('offNote').hidden=!!API;
   UNITS=window.NAWAH_BANK||[];
-  if(API){try{const r=await call('bank');if(r.ok&&r.units.length){const fb=UNITS;UNITS=r.units;fb.forEach(u=>{if(!UNITS.some(x=>String(x.id)===String(u.id)))UNITS.push(u)})}}catch(e){}}
+  if(API){try{const r=await call('bank');if(r.ok&&r.units.length){const fb=UNITS;UNITS=r.units;fb.forEach(u=>{const m=UNITS.find(x=>String(x.id)===String(u.id));if(!m){UNITS.push(u);return}u.lessons.forEach(fl=>{const ml=(m.lessons||[]).find(l=>l.k===fl.k);if(!ml)return;const nq=t=>String(t).replace(/[\s\u064B-\u0652:؟?.،]/g,'');const have=new Set(ml.q.map(q=>nq(q.q)));fl.q.forEach(q=>{if(!have.has(nq(q.q)))ml.q.push(q)})})})}}catch(e){}}
   if(U&&U.local&&API){U=null;ls.set('nawah-user',null);LOC={pts:0,best:{},tries:{},seen:{},streak:0};saveLoc();setHead('أهلًا بكِ في نواة','سجّلي لتبدئي','');show('vAuth');$('aErr').textContent='صارت نواة مربوطة بمعلمتكِ 🎉 سجّلي مرة أخرى لتظهر نتائجكِ لها';return}
   if(!U){setHead('أهلًا بكِ في نواة',NEXT?'سجّلي ثم تنتقلين إلى التقويم الذاتي':'سجّلي لتبدئي','');show('vAuth');return}
   if(NEXT){location.href=NEXT;return}
